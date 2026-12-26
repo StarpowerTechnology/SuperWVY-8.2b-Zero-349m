@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Blue tune</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;height:100vh;background:#1b1030;color:#fff;font:15px Georgia,serif;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}nav{position:fixed;bottom:4vh;width:100%;display:flex;gap:12px;justify-content:center}button,a{font:inherit;color:#1b1030;background:#fff;border:0;border-radius:20px;padding:9px 20px;cursor:pointer;text-decoration:none}</style></head>
+<body><canvas></canvas><nav><button>Play</button><a download="superwvy.mid">Save MIDI</a></nav><script>
+// a score: chords are places, the melody walks between them
+const BPM=62,ROOT=57,SCALE=[0,2,3,5,7,8,10],CHORDS=[0,5,3,4];
+// scale steps, eight to a bar; a dash is a rest
+const TUNE='1 - 5 - 6 - 8 - 8 6 5 - 5 - 2 - 6 - 5 - 5 4 1 - 4 5 4 - 2 3 1 - 3 2 3 - 8 - 6 - 7 - 5 - 4 3 2 - 6 - 6 - 5 - 5 - 6 - 3 - 7 - 1 -'.split(' ');
+const pitch=n=>ROOT+SCALE[((n%7)+7)%7]+12*Math.floor(n/7),NOTES=[],STEP=30/BPM;
+TUNE.forEach((s,i)=>s!=='-'&&NOTES.push([pitch(+s-1)+12,i,1.7,.32]));for(let b=0;b<8;b++){const c=CHORDS[b%4];[0,2,4].forEach((k,j)=>NOTES.push([pitch(c+k),b*8+j*.12,7.4,.13]));NOTES.push([pitch(c)-12,b*8,3.6,.3],[pitch(c+4)-12,b*8+4,3.4,.22])}
+let sound;const play=()=>{if(sound)return;sound=new AudioContext();const out=sound.createGain(),echo=sound.createDelay(2),back=sound.createGain();out.gain.value=.5;echo.delayTime.value=STEP*3;back.gain.value=.34;out.connect(sound.destination);out.connect(echo);echo.connect(back);back.connect(echo);back.connect(sound.destination);
+  const bar=start=>{for(const[n,at,len,vol]of NOTES){const t=start+at*STEP,o=sound.createOscillator(),p=sound.createOscillator(),g=sound.createGain(),f=sound.createBiquadFilter();o.type='triangle';p.type='sine';o.frequency.value=p.frequency.value=440*2**((n-69)/12);p.detune.value=6;f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(500,t+len*STEP+.2);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len*STEP+.5);o.connect(f);p.connect(f);f.connect(g);g.connect(out);o.start(t);p.start(t);o.stop(t+len*STEP+.6);p.stop(t+len*STEP+.6)}setTimeout(()=>bar(start+64*STEP),(start+64*STEP-sound.currentTime-1)*1000)};bar(sound.currentTime+.1)};
+// midi: note on, note off, and the time between them
+const vlq=n=>{const b=[n&127];while(n>>=7)b.unshift(n&127|128);return b},ev=NOTES.flatMap(([n,a,l,v])=>[[a,144,n,Math.round(40+v*200)],[a+l,128,n,0]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),track=[0,255,81,3,...[16,8,0].map(s=>Math.round(6e7/BPM)>>s&255)];let at=0;
+for(const[t,...m]of ev){const k=Math.round(t*240);track.push(...vlq(k-at),...m);at=k}track.push(0,255,47,0);const u32=n=>[n>>>24,n>>16&255,n>>8&255,n&255],file=new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,...u32(track.length),...track]);
+const link=document.querySelector('a');link.href=URL.createObjectURL(new Blob([file],{type:'audio/midi'}));document.querySelector('button').onclick=e=>{play();e.target.textContent='Playing'};
+// the picture: every note is a ball of wool, lit when it sounds
+const cv=document.querySelector('canvas'),c=cv.getContext('2d'),HUE=[340,20,45,160,190,265,300];(function draw(){const w=cv.width=innerWidth,h=cv.height=innerHeight,now=sound?(sound.currentTime-.1)/STEP%64:-9,g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a1458');g.addColorStop(.6,'#a83a78');g.addColorStop(1,'#ffb070');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(const[n,a,l,v]of NOTES){const x=w*(.05+.9*a/64),y=h*(.85-(n-40)/60),on=now>=a&&now<a+l,r=(6+v*34)*(on?1.5:1);c.strokeStyle='hsl('+HUE[n%7]+' 80% '+(on?82:60)+'%)';c.lineWidth=r/4;for(let k=0;k<5;k++){c.beginPath();c.ellipse(x,y,r,r*(.25+k*.17),k*.9+(on?now:0),0,7);c.stroke()}}requestAnimationFrame(draw)})();
+</script></body></html>

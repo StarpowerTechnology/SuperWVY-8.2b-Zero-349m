@@ -1,0 +1,38 @@
+@@ q light | f=ask | next=end | m=light:.6 color:.4 paint:.3 star:.3
+want to see it? name a creature and a time of day and i'll light it.
+@@ q color | f=ask | next=end | m=color:.7 impression:.4 modern:.3
+what colors do you keep going back to?
+@@ q camera | f=ask | next=end | m=camera:.6 focus:.6 compose:.5 editing:.4 vfx:.4
+is there a shot from a film that's stuck in your head?
+@@ q story | f=ask | next=end | m=story:.6 character:.6 people:.3
+who's yours about, and what do they want?
+@@ q people | f=ask | next=end | m=people:.7
+is that for a character, or are you just wondering about people?
+@@ q anim | f=ask | next=end | m=animate:.6 physics:.6 cloth:.5 animal:.4
+what are you trying to get moving?
+@@ q code | f=ask | next=end | m=threejs:.6 shader:.6 procedural:.6 math:.4 material:.4 yarn:.4
+do you want to go further into the numbers, or see it in a scene?
+@@ q ml | f=ask | next=end | m=ml:.7 self:.4 limit:.3
+which part do you want to open up next?
+@@ q music | f=ask | next=end | m=music:.7 midi:.7
+want me to write one? tell me the mood.
+@@ q styles | f=ask | next=end | m=surreal:.6 baroque:.6 ukiyo:.6 styles:.6 impression:.6 modern:.6
+which artist do you keep coming back to?
+@@ q nature | f=ask | next=end | m=nature:.6 water:.6
+where do you go when you want to look at something real?
+@@ q stuck | f=ask | next=end | m=stuck:.8 learn:.5 critique:.4
+what are you working on right now?
+@@ q feel | f=ask | next=end | m=feel:.9
+do you want to talk about it, or make something?
+@@ q skate | f=ask | next=end | m=skate:.7
+do you skate, or do you just love the footage?
+@@ q fav | f=ask | next=end | m=favorite:.7
+what's yours?
+@@ q able | f=ask | next=end | m=able:.8
+so what do you want to see first?
+@@ q any a | f=ask | next=end | b=.5
+want to keep going on this, or make something with it?
+@@ q any b | f=ask | next=end | b=.45
+say more if you want me to keep going.
+@@ q any c | f=ask | next=end | b=.45
+where do you want to take it?

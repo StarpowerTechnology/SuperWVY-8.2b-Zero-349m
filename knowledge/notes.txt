@@ -1,0 +1,32 @@
+@@ note quad | f=n1 | next=n2 | m=hero.quad:1
+how it's built: the {{SUBJN}} stands on one four legged skeleton, and only the numbers change between animals. every joint is a sine of time, legs half a cycle apart, so the walk never drifts and any second can be drawn exactly.
+@@ note bird | f=n1 | next=n2 | m=hero.bird:1
+how it's built: the {{SUBJN}} is an egg shaped body with feathers laid in rows like shingles, and wings that hinge at the shoulder. the neck and head turn in quick little holds, the way birds actually look at things.
+@@ note swim | f=n1 | next=n2 | m=hero.swim:1
+how it's built: the {{SUBJN}} is three hinged pieces and a tail, and one wave runs through them from nose to tail. each piece is a bit later than the one in front, and that delay is what makes it swim.
+@@ note jelly | f=n1 | next=n2 | m=hero.jelly:1
+how it's built: the {{SUBJN}} is a soft bag over arms made of hanging joints. the same slow wave travels down every arm, each one a little out of step, so it never moves like a machine.
+@@ note person | f=n1 | next=n2 | m=hero.person:1
+how it's built: the {{SUBJN}} stands on the one skeleton i use for every two legged character. hair, clothes and the way they move are swapped on top. the hips lead, the chest follows, the head comes last.
+@@ note yarn | f=n2 | next=n3 | b=.3
+everything's a V stitch with a dark square behind it, in three or four shades per wool, and the twist and the fuzz are done in the shader.
+@@ note ocean | f=n2 | next=n3 | m=ocean:1 opensea:1
+the water is three sine waves added together, and anything that floats asks the same waves how high it should be.
+@@ note deep | f=n2 | next=n3 | m=seabed:1
+the fog is short and tinted like the water, so the far coral dissolves. that's most of what makes it feel deep.
+@@ note paint | f=n2 | next=n3 | b=.3
+the sky is 7,500 same size brush strokes that keep getting painted over, and they circle the star sun up close.
+@@ note night | f=n2 | next=n3 | m=night:.5 aurora:.5
+for the dark i kept one cool key light and a violet fill, so the shadows have a color instead of going dead.
+@@ note cam a | f=n3 | next=n4 | b=.3
+the camera follows with a little handheld sway, and the focus arrives late, like somebody noticing.
+@@ note cam b | f=n3 | next=n4 | b=.3
+six shots: it opens, tracks beside, gets close, falls behind, goes high, then lets go. drag to look, scroll to zoom, hover to focus, and if you leave it alone for three seconds the film comes back.
+@@ note cam story | f=n3 | next=n4 | m=story:1
+the shots follow the beats of the story. it goes low when things are easy, high when it's lost, and right in close when the truth comes out.
+@@ note ask a | f=n4 | next=end
+want to change the light, the place or the weather?
+@@ note ask b | f=n4 | next=end
+tell me what to change and i'll keep the rest how it is.
+@@ note music | f=n4 | next=end | b=-1.2 | m=music:1
+click the film once to start the music, browsers won't play it before that. want to change the light, the place or the weather?

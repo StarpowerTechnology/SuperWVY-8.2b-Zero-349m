@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:02.200 --> 00:00:07.219
+One sentence goes in. A purple dragon, flying over the city, at night, in the rain.
+
+00:00:07.319 --> 00:00:08.936
+And a whole film comes out.
+
+00:00:09.986 --> 00:00:13.529
+This is SuperWVY. A language model nobody trained.
+
+00:00:14.079 --> 00:00:18.460
+Most models learn by guessing, billions of times, until the numbers settle.
+
+00:00:18.510 --> 00:00:22.050
+This one skipped that. Every number in it was worked out on purpose.
+
+00:00:22.400 --> 00:00:24.900
+It started with studying WVY World Art.
+
+00:00:24.800 --> 00:00:25.873
+The knit stitch.
+
+00:00:26.173 --> 00:00:27.518
+The painted skies.
+
+00:00:27.818 --> 00:00:29.192
+How the camera moves,
+
+00:00:29.442 --> 00:00:31.001
+and where the focus lands.
+
+00:00:31.751 --> 00:00:34.795
+That turned into about a thousand lines of written rules.
+
+00:00:34.745 --> 00:00:35.967
+How to build a wolf.
+
+00:00:36.317 --> 00:00:37.841
+How to light a sunset.
+
+00:00:38.191 --> 00:00:39.437
+What to say when you're stuck.
+
+00:00:40.187 --> 00:00:44.207
+Then the rules became neurons. One for every step in every rule.
+
+00:00:44.257 --> 00:00:49.439
+A neuron wakes up when the model is standing on that exact step, and it votes for what comes next.
+
+00:00:49.989 --> 00:00:52.019
+Put them all together, and you get this.
+
+00:00:52.269 --> 00:00:56.684
+77,858 neurons. One stitch each.
+
+00:00:57.334 --> 00:01:03.396
+The first layer finds its place and ties words together. So the dragon goes purple, and the sky doesn't.
+
+00:01:03.746 --> 00:01:08.718
+The second layer is memory. What you said, what it promised you, and what it already did.
+
+00:01:09.268 --> 00:01:13.358
+The third one puts facts together, and the fourth one casts the votes.
+
+00:01:14.308 --> 00:01:16.664
+Then it writes, one token at a time.
+
+00:01:16.614 --> 00:01:20.380
+18,477 of them for this film, in about half a second.
+
+00:01:21.330 --> 00:01:23.621
+Ask for a change, and it keeps the rest.
+
+00:01:23.771 --> 00:01:27.257
+No rain. Pink sky. Same dragon, same city.
+
+00:01:28.407 --> 00:01:34.994
+It's small, so it only knows what's in the rules. 47 characters, 11 places, 19 skies.
+
+00:01:35.044 --> 00:01:37.149
+It can mix those however you want.
+
+00:01:37.699 --> 00:01:41.390
+But ask for a giant robot, and it'll tell you it can't build one yet.
+
+00:01:42.940 --> 00:01:44.476
+Here's everything inside.
+
+00:01:53.726 --> 00:01:56.992
+SuperWVY, version one. It wrote the music too.

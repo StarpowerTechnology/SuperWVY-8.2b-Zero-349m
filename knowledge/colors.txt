@@ -1,0 +1,12 @@
+red|d8342c c82a24 e84a3c|d83a34 c42e2a e85040 b02420|red crimson scarlet maroon
+orange|f0782c e46a20 f88a40|f08434 e07428 f89c50 cc6420|orange tangerine coral-colored
+yellow|f8cc34 f0be24 ffd850|f4d048 e8bc34 fce070 d8a828|yellow gold golden
+green|4ca844 3e9638 60bc54|58a83c 489430 74c050 387c28|green lime emerald olive
+teal|28a8a0 1c9890 3cbcb0|2cb0a8 209c98 48c8bc 188480|teal turquoise cyan aqua mint
+blue|3a78d8 2e68c8 4c8ce8|3c80dc 3070c8 5498ec 2458a8|blue navy azure indigo
+purple|8a48d0 7a3ac0 9c5ce0|9054d4 7c40c0 a870e8 6430a0|purple violet lavender lilac magenta
+pink|ff78b0 f0649e ff90c2|f884b8 e86ca4 ffa4cc d4588c|pink rose fuchsia
+brown|8a5a34 7a4c2a 9c6c40|94643c 805230 a87a4c 6c4224|brown tan bronze
+black|2a2630 201c26 36303e|302c3a 24202c 3e384a 1a1620|black ebony
+white|faf8fc eeeaf2 ffffff|ffffff f0eef6 e4e0ec faf8fe|white ivory cream pale
+grey|9490a0 868292 a4a0b0|9894a4 868294 aca8b8 747082|grey gray silver

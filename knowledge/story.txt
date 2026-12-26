@@ -1,0 +1,74 @@
+@@ b1 sun | f=b1 | next=b2 | m=star:.5 | e=w.sun:1 story:1
+{{NAME}} the {{SUBJN}} has one plan: to get close enough to the sun to ask why it always leaves. {{Everyone says it can't be done, which is mostly why it sounds good.|It has a kind face, for something that never answers.}}
+@@ b1 song | f=b1 | next=b2 | m=music:.5 | e=w.song:1 story:1
+{{NAME}} the {{SUBJN}} heard a tune once, far away, and it's been stuck in there ever since. {{Only the first half, though.|Nobody else remembers it.}} So one day {{NAME}} goes to find the rest.
+@@ b1 home | f=b1 | next=b2 | e=w.home:1 story:1
+{{NAME}} the {{SUBJN}} has never belonged anywhere longer than a season. {{There's a red button on a string round that neck, and it's from home, wherever that was.|People ask where home is, and the answer changes every time.}}
+@@ b1 brave | f=b1 | next=b2 | m=night:1 | e=w.brave:1 story:1
+{{NAME}} the {{SUBJN}} is scared of the dark and tells everybody it's just boring. {{It's a good lie. It's held up for years.|Then one night the light goes out across the whole valley.}}
+@@ b2 go | f=b2 | next=b3 | e=t.go:1
+So {{NAME}} sets off before anybody's awake. The first day is easy. {{The second is mostly wind.|It's always the first day that lies to you.}}
+@@ b2 run | f=b2 | next=b3 | e=t.run:1
+{{NAME}} doesn't plan, {{NAME}} just runs. {{For a while that works.|It feels like winning, right up until it feels like being lost.}}
+@@ b3 storm | f=b3 | next=b4 | m=raining:.5 | e=u.storm:1
+Then the weather turns. The path folds up, the light goes flat, and every direction starts to look like the way back.
+@@ b3 friend | f=b3 | next=b4 | m=pair:.6 | e=u.friend:1
+Somebody's sitting where the path splits. {{They don't say much.|They've been there a while.}} They say the hard way's to the left, and that they'd go too, if anybody asked.
+@@ b3 lost | f=b3 | next=b4 | e=u.lost:1
+Halfway there it stops making sense. The thing on the horizon hasn't moved an inch, and {{NAME}} has been walking for days.
+@@ b4 stop | f=b4 | next=b5 | e=v.stop:1
+So {{NAME}} sits down and doesn't get up for a long time. {{It isn't giving up. It just looks exactly like it.|Nobody's coming. That's the quiet part of it.}}
+@@ b4 truth | f=b4 | next=b5 | e=v.truth:1
+And here's what {{NAME}} finally says out loud, to nobody: i'm not looking for that. i'm running from something.
+@@ b5 look | f=b5 | next=b6 | e=x.look:1
+Then {{NAME}} looks up. {{Not at the end of the road, just up.|Really looks, for the first time in the whole trip.}} And the light's already here. It's been on that {{SUBJN}}'s back the entire way.
+@@ b5 dance | f=b5 | next=b6 | m=a.dance:.6 | e=x.dance:1
+Then something ridiculous happens. {{NAME}} starts moving, badly at first, with nobody watching. And the fear can't keep the beat.
+@@ b6 home | f=b6 | next=filmopen | e=y.home:1
+{{NAME}} goes back slower than {{NAME}} left. {{Same hills. Different walk.|The place is the same. It just fits now.}}
+@@ b6 stay | f=b6 | next=filmopen | e=y.stay:1
+{{NAME}} never gets there, and doesn't mind. {{Some things are for walking toward.|It turns out the walking was the thing.}}
+@@ film open | f=filmopen | next=shell
+
+
+```html
+@@ s1 | f=open | b=-1 | next=s1b | m=story:1.2
+SHOTS.push([4,[1.2,1.05],[.5,.6],[6.6,6],.45,.4,.6,40,'idle','']);
+@@ s1 sun | f=s1b | next=s2 | m=w.sun:1
+SHOTS.push([7,[.8,.5],[.3,.45],[3,2.2],.55,1,6,36,'idle','{{NAME}} only wanted to ask the sun one thing.']);
+@@ s1 song | f=s1b | next=s2 | m=w.song:1
+SHOTS.push([7,[.8,.5],[.3,.45],[3,2.2],.55,1,1,36,'idle','{{NAME}} knew half a song.']);
+@@ s1 home | f=s1b | next=s2 | m=w.home:1
+SHOTS.push([7,[.8,.5],[.3,.45],[3,2.2],.55,1,1,36,'idle','{{NAME}} was from somewhere. It was hard to say where.']);
+@@ s1 brave | f=s1b | next=s2 | m=w.brave:1
+SHOTS.push([7,[.8,.5],[.3,.45],[3,2.2],.55,1,1,36,'idle','{{NAME}} was not scared of the dark. Just bored by it.']);
+@@ s2 go | f=s2 | next=s2b | m=t.go:1
+SHOTS.push([7,[1.6,1.2],[.4,.6],[3,2.5],.5,1.6,1,36,'walk','The first day was easy.']);
+@@ s2 run | f=s2 | next=s2b | m=t.run:1
+SHOTS.push([6,[1.7,1.3],[.3,.5],[3,2.4],.5,1.6,1,40,'run','No plan. Just running.']);
+@@ s2b | f=s2b | next=s3
+SHOTS.push([6,[2.8,3.3],[.8,1.3],[2.6,3.8],.6,.8,1,42,'{{walk|run}}','']);
+@@ s3 storm | f=s3 | next=s3b | m=u.storm:1
+SHOTS.push([7,[-.9,-.5],[.9,.5],[3.8,2.8],.55,.5,1,34,'walk','Then every way looked like the way back.']);
+@@ s3 friend | f=s3 | next=s3b | m=u.friend:1
+SHOTS.push([7,[-.9,-.5],[.9,.5],[3.8,2.8],.55,.5,1,34,'idle','The hard way is left, they said. I would go, if anybody asked.']);
+@@ s3 lost | f=s3 | next=s3b | m=u.lost:1
+SHOTS.push([7,[-.9,-.5],[3.6,2.4],[6,4.6],.4,1,1,38,'walk','It had not moved an inch.']);
+@@ s3b | f=s3b | next=s4
+SHOTS.push([5,[2.1,1.7],[.08,.14],[1.9,1.6],.6,1,1,44,'{{walk|idle}}','']);
+@@ s4 stop | f=s4 | next=s5 | m=v.stop:1
+SHOTS.push([8,[.7,.45],[.9,.8],[2.6,1.5],.6,1.5,1,30,'sit','It was not giving up. It just looked exactly like it.']);
+@@ s4 truth | f=s4 | next=s5 | m=v.truth:1
+SHOTS.push([8,[-.6,-.4],[.86,.88],[1.5,1.0],.84,1.8,1,28,'idle','I am not looking for something, {{NAME}} said. I am running.']);
+@@ s5 look | f=s5 | next=s6 | m=x.look:1
+SHOTS.push([8,[2.7,3.0],[.35,.5],[2.4,3.2],.8,1,7,38,'idle','And the light was already here.']);
+@@ s5 dance | f=s5 | next=s6 | m=x.dance:1
+SHOTS.push([8,[-1.2,.9],[.4,.7],[3.2,2.7],.55,1,1,38,'dance','The fear could not keep the beat.']);
+@@ s6 home | f=s6 | next=s6b | m=y.home:1
+SHOTS.push([7,[.5,.2],[.3,.4],[3.4,2.6],.55,1,1,34,'walk','Same hills. Different walk.']);
+@@ s6 stay | f=s6 | next=s6b | m=y.stay:1
+SHOTS.push([7,[.5,.2],[.3,.4],[3.4,2.6],.55,1,1,34,'walk','Some things are for walking toward.']);
+@@ s6b | f=s6b | next=score+finish
+SHOTS.push([9,[1,1.6],[.5,1.4],[3,7.5],.5,1,1.3,38,'{{idle|walk}}','']);
+@@ score start | f=scorestart | b=.8 | next=finish | m=filefile:1
+addEventListener('pointerdown',play);addEventListener('keydown',play);

@@ -1,0 +1,11 @@
+on an island|island|k.surf:1.6 k.land:.2 k.bird:.3 a.surf:1|palm grass flower rock ocean l.noon l.sunset|island islands beach shore tropical coast seaside
+in a meadow|meadow|k.land:.3 k.bird:.3 k.human:.3 k.fly:.2|tree grass flower l.noon l.sunrise|meadow field fields garden park hill hills valley farm countryside
+on the savanna|savanna|k.land:.2|acacia goldgrass rock l.sunrise l.sunset|savanna savannah safari africa plains
+in the desert|desert|k.land:.1|cactus rock l.sunset l.noon|desert dunes dune sand sahara canyon
+in the snow|snowland|k.penguin:1 snowing:.6|pine rock l.dusk l.noon|snowfield arctic tundra antarctica snowland mountain mountains ice winter
+in the woods|woodland|k.land:.2 k.owl:1|tree mushroom flower l.sunrise l.dusk|woods forest woodland jungle rainforest swamp
+down on a reef|seabed|k.sea:1.1 a.swim:.8|coral bubble l.deep|reef underwater seabed seafloor aquarium undersea
+out on the open sea|opensea|k.whale:1.2 k.sea:.3 a.leap:.7 a.surf:.4|cloud l.sunset l.noon|sea ocean waves water lake
+on the moon|moonland|k.astro:2|rock planet l.night|moon space planet planets mars galaxy cosmos asteroid
+in a skate park|parkland|k.board:1.6 a.skate:1|city l.sunset l.dusk|skatepark ramp halfpipe bowl
+on a city street|streetland|k.play:1 k.board:.8 a.dance:.3 k.human:.2|city l.night l.dusk|city street streets town downtown neighborhood road sidewalk

@@ -1,0 +1,9 @@
+// holds the three test chats with the model, first take, fixed seeds, nothing edited. Saves tokens for the chat page and a readable transcript.
+const C=require('./chat.js'),fs=require('fs'),R=__dirname+'/../samples/';
+const CH=[[101,['yo whats up','what makes a sunset feel sad?','tell me more about color','how do you pull focus like a real camera?','make a flamingo walking on an island at sunset','make the sky green and add a penguin','how did you make the yarn?']],
+[202,['make a purple dragon flying over the city at night in the rain','thats fire','no rain, and make it a pink sky','what did you learn from caravaggio','make a giant robot on the moon','who are you really']],
+[303,["i've been stuck on my project and kinda tired",'why do people hide what they feel','tell me a story about a whale who is afraid of the dark','make a sad song for it','make it dreamier','thanks, later']]];
+let md='# SuperWVY: three test chats\n\nThese are first takes on the final weights, with fixed seeds, and nothing in them was edited. Earlier runs of the same prompts on draft weights turned up bugs, which were fixed in the rules before this run. The files are in `samples/files/`.\n';fs.mkdirSync(R+'files',{recursive:true});const out=[];
+CH.forEach(([seed,qs],n)=>{const c=new C(seed),turns=[];md+=`\n## Chat ${n+1}\n`;qs.forEach((q,i)=>{const ids=[],s=c.m.pick;c.m.pick=function(...a){const x=s.apply(this,a);ids.push(x);return x};const a=c.ask(q);c.m.pick=s;turns.push({q,k:Buffer.from(new Uint16Array(ids).buffer).toString('base64')});
+  const f=a.match(/```html\n([\s\S]*?)\n```/),name=f&&`${n+1}-${i+1}-${f[1].match(/<title>(.*?)</)[1].replace(/\W+/g,'-')}.html`;if(f)fs.writeFileSync(R+'files/'+name,f[1]);md+=`\n**you:** ${q}\n\n**SuperWVY** (${ids.length.toLocaleString()} tokens): ${a.replace(/```html[\s\S]*?\n```/,()=>`[${name}](files/${name})`)}\n`});out.push({turns})});
+fs.writeFileSync(R+'chats.json',JSON.stringify(out));fs.writeFileSync(R+'chats.md',md);

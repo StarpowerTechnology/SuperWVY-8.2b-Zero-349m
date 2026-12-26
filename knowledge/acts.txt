@@ -1,0 +1,14 @@
+standing there|idle|a.idle:2 k.land:.3 k.human:.3 k.bird:.3|stand standing still posing looking watching waiting staring
+walking|walk|a.walk:2 k.land:.6 k.human:.5 k.bird:.5|walk walking walks wander wandering strolling exploring crossing hiking
+running|run|a.run:2 k.land:.55 k.human:.3|run running runs racing chasing sprinting galloping rushing
+flying|fly|a.fly:2 k.fly:.8 k.bird:.6 k.penguin:-2|fly flying flies soaring gliding floating hovering
+swimming|swim|a.swim:2 k.sea:.7|swim swimming swims diving
+leaping out of the water|leap|a.leap:2 k.sea:.5 opensea:.6 k.board:-2|leap leaping jump jumping jumps breaching hopping
+dancing|dance|a.dance:2 k.human:.35 k.dance:.8|dance dancing dances partying grooving
+skating|skate|a.skate:1 k.board:1.4 k.land:-3 k.bird:-3 k.sea:-3 k.human:-3 k.surf:-3 k.play:-3 k.fly:-3|kickflip kickflips ollie skates riding
+surfing|surf|a.surf:1 k.surf:1.4 k.land:-3 k.bird:-3 k.sea:-3 k.human:-3 k.board:-3 k.play:-3 k.fly:-3|surfs
+playing guitar|play|a.play:1 k.play:1.4 k.land:-3 k.bird:-3 k.sea:-3 k.human:-3 k.board:-3 k.surf:-3 k.fly:-3|jamming strumming
+waving|wave|a.wave:2 k.land:-3 k.bird:-3 k.sea:-3 k.fly:-3|waving waves greeting
+sitting down|sit|a.sit:2 k.bird:-3 k.sea:-3 k.fly:.1|sit sitting sits resting relaxing chilling meditating
+sleeping|sleep|a.sleep:2 k.sea:-3 k.human:-3|sleep sleeping asleep napping dreaming
+howling|howl|a.howl:2 k.bird:-3 k.sea:-3 k.human:-3|howl howling howls singing roaring

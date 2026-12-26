@@ -1,0 +1,119 @@
+@@ land | f=land | b=.8 | next=ground
+// land: one height function that the ground, plants, feet and camera all ask
+function cover(h,paint,R=95,look={},s0=.1){const L=[];ground=look.sea?ground:h;for(let r=.1,s;r<R;r+=s*.85){s=s0+r*.016+max(0,r-14)*.045;for(let a=0,n=max(5,round(TAU*r/s));a<TAU-.001;a+=TAU/n){
+  const x=r*cos(a),z=r*sin(a),e=.05,n=V(h(x-e,z)-h(x+e,z),2*e,h(x,z-e)-h(x,z+e)).normalize();L.push(item(V(x,h(x,z)-.03,z),n,V(x,.0001,z),[s*1.15,s,s*.7],paint(x,z,r)))}}return sew(L,COARSE,look)}
+const ocean=(c,y,k)=>{const W=wools(c),F=wools('ffffff e8fbff');swell=k;level=y;under=y+k*2+.3;cover(()=>y,(x,z,r)=>r>10&&r<11.6&&rnd()<.4?F():W(),95,{sea:k,ply:2},.15)};
+const spread=(n,r0,r1,fn)=>{for(let i=0;i<n;i++){const a=i*2.39996+off()*.7,r=lerp(r0,r1,sqrt((i+.5)/n))+off(),x=r*cos(a),z=r*sin(a);fn(x,ground(x,z),z,i)}};
+const plant=make=>{const G=new THREE.Group();make(G);return(x,y,z,s=1,ry=rnd()*TAU)=>{const c=G.clone();c.position.set(x,y-.05,z);c.rotation.y=ry;c.scale.setScalar(s);scene.add(c);return c}};
+@@ island | f=ground | next=flora+light | m=island:1
+const G=wools('{{GROUND:6f9e3a 5d8a31 86b348 4d782a}}'),D=wools('ecd2a0 e0c088 f6e2b8 d8b478');cover((x,z)=>{const r=hypot(x,z)+.5*sin(Math.atan2(z,x)*3);return .5*ease(12-r,0,4)-1.1*ease(r,9.5,15)+.06*sin(x)*sin(z*.8)},(x,z,r)=>r+.5*sin(Math.atan2(z,x)*5)<8.6?G():D(),24,{},.1);
+ocean('{{SEA:1f8f9c 2aa6ac 18788c 3cb8b4}}',-.28,.{{08|09|10}});GO.surf=[15.5,3.2];GO.leap=[15,4.6];
+@@ meadow | f=ground | next=flora+light | m=meadow:1
+const G=wools('{{GROUND:6f9e3a 5d8a31 86b348 7aa63e}}');cover((x,z)=>.5*ease(hypot(x,z),8,30)*(sin(x*.13)+cos(z*.17+1)+.6)+.05*sin(x*.9)*sin(z*.8),()=>G());
+@@ savanna | f=ground | next=flora+light | m=savanna:1
+const G=wools('{{GROUND:d6a862 cb9a55 e0b571 bf8d4b}}');cover((x,z)=>.35*ease(hypot(x,z),8,30)*(sin(x*.13)+cos(z*.17+1))+.05*sin(x*.9)*sin(z*.8),()=>G());
+@@ desert | f=ground | next=flora+light | m=desert:1
+const G=wools('{{GROUND:d8703a cc6230 e4844a b85428}}');cover((x,z)=>{const k=ease(hypot(x,z),9,26);return 2.2*k*(1-abs(sin(x*.09+.5*sin(z*.07))))+.04*sin(x*2.6+sin(z*.6)*2)},()=>G());
+@@ snowfield | f=ground | next=flora+light | m=snowland:1
+const G=wools('{{GROUND:ffffff eef0ff dfe3fb f2eefc}}');cover((x,z)=>.9*ease(hypot(x,z),8,28)*(sin(x*.11)+cos(z*.13+1)+.5)+.07*sin(x*.8)*sin(z*.7),()=>G());
+@@ woodland | f=ground | next=flora+light | m=woodland:1
+const G=wools('{{GROUND:5a6e2c 4c5e28 6b7f34 7a5c34}}');cover((x,z)=>.6*ease(hypot(x,z),8,26)*(sin(x*.16)+cos(z*.14))+.08*sin(x*1.1)*sin(z*.9),()=>G());
+@@ seabed | f=ground | next=flora+light | m=seabed:1
+const G=wools('{{GROUND:d8c89a c8b688 e6d8b0 b8a678}}');cover((x,z)=>.9*ease(hypot(x,z),7,24)*(sin(x*.17)+cos(z*.2+2)+.4)+.07*sin(x*1.8+sin(z)),()=>G());level=.9;
+@@ open sea | f=ground | next=flora+light | m=opensea:1
+ground=()=>-9;ocean('{{SEA:1c86a0 2498ac 156e8c 34aebc}}',0,.{{16|20|24}});
+@@ moon ground | f=ground | next=flora+light | m=moonland:1
+const G=wools('{{GROUND:a8a4c0 9a96b4 b8b4d0 8884a4}}'),pit=[[9,3,2.2],[-8,8,2.8],[3,-11,3],[-12,-5,2],[14,-9,3.4],[-3,15,2.6]];cover((x,z)=>pit.reduce((h,[a,b,r])=>{const d=hypot(x-a,z-b)/r;return h+.5*exp(-((d-1)**2)*9)-.7*exp(-d*d*2.4)},.04*sin(x*2)*sin(z*2)),()=>G());
+@@ park ground | f=ground | next=flora+light | m=parkland:1
+const G=wools('{{GROUND:b8a8d8 a898cc c8b8e4 9c8cc0}}'),K=wools('ff5a8a ffd23c 30c8d8');cover((x,z)=>{const r=hypot(x,z);return 2.6*ease(r,10,14.5)**1.6*(r<15?1:max(0,1-(r-15)*.12))},(x,z,r)=>abs(r-14.6)<.4||abs(r-3.2)<.16?K():G());
+const rail=wools('ffd23c f0b820');for(const s of[-1,1])part(scene,[s*2.2,0,0],limb([[0,.55,-2.4,.06],[0,.55,2.4,.06]],.03).concat(limb([[0,0,-2,.05],[0,.55,-2,.05]],.03),limb([[0,0,2,.05],[0,.55,2,.05]],.03)),t=>rail(),.05);
+@@ street ground | f=ground | next=flora+light | m=streetland:1
+const G=wools('{{GROUND:4a4660 565070 403c56 5e5878}}'),K=wools('fff0c0 ffe08a');cover((x,z)=>.12*ease(hypot(x,z),10,10.6),(x,z,r)=>abs(r-7.2)<.13&&sin(Math.atan2(z,x)*22)>0?K():G());
+@@ round tree | f=flora | next=flora+light | m=tree:1
+// round trees: cushions on a golden spiral, loose leaves combed out of every stitch
+const leafy=wools('{{TREE:5d8a31 6f9e3a 86b348 4d782a}}'),bark=wools('8f6d52 9c7a5c 7f5f47'),tree=plant(g=>{const T=limb([[0,-.2,0,.34],[.1,1.3,.05,.22],[-.05,2.4,0,.18]],.15),C=[];for(let i=0;i<5;i++){const a=i*TAU/5;T.push(...limb([[-.05,2.3,0,.15],[cos(a)*1.0,3.3,sin(a)*1.0,.07]],.1))}part(g,[0,0,0],T,()=>bark(),.12,undefined,{});
+  for(let i=0;i<11;i++){const a=i*2.4,r=1.35*sqrt(i/11);C.push(...limb([[cos(a)*r,3.7+.9*(1-r*r*.4)+.2*sin(i*3),sin(a)*r,.72],[cos(a)*r+.02,3.72+.9*(1-r*r*.4)+.2*sin(i*3),sin(a)*r,.72]],.12))}const s=knit(C,.17);for(const t of s)t.c=leafy().multiplyScalar(t.n.y>0?1:.72);sew(s,COARSE,{},g);
+  tuft(g,s.length*2,i=>{const t=s[i%s.length];return[t.p,t.n.clone().add(V(off()*1.6,off()*1.4-.2,off()*1.6)),.018,.16+.14*rnd(),leafy()]},{ply:5,wind:.03,glow:.06})});spread({{9|11|13}},13,30,(x,y,z,i)=>tree(x,y,z,.8+.6*rnd()));
+@@ flat tree | f=flora | next=flora+light | m=acacia:1
+// umbrella acacias
+const thorn=wools('{{TREE:6f8f3a 5d7d31 86a348 4d6b2a}}'),wood=wools('8f6d52 9c7a5c 7f5f47'),acacia=plant(g=>{const T=limb([[0,-.1,0,.32],[.12,1.5,.05,.2],[-.1,2.7,.1,.17]],.15);for(let i=0;i<6;i++){const c=cos(i*TAU/6+.4),s=sin(i*TAU/6+.4);T.push(...limb([[-.1,2.6,.1,.14],[c*1.1,3.9,s*1.1,.09],[c*2.2,4.8,s*2.2,.05]],.12))}part(g,[0,0,0],T,()=>wood(),.13,undefined,{});
+  for(let i=0;i<15;i++){const r=2.6*sqrt((i+.5)/15),a=i*2.4,s=knit(limb([[0,0,0,.5],[.02,0,0,.5]]),.17,mat4(r*cos(a),5.2-.07*r*r,r*sin(a),0,a,0,1.5,.62,1.5));for(const t of s)t.c=thorn().multiplyScalar(t.n.y>0?1:.72);sew(s,COARSE,{},g);tuft(g,s.length,k=>{const t=s[k];return[t.p,t.n.clone().add(V(off()*1.4,off(),off()*1.4)),.018,.2,thorn()]},{ply:5,wind:.02,glow:.06})}});spread({{5|6|7}},13,34,(x,y,z)=>acacia(x,y,z,.8+.5*rnd()));
+@@ pine | f=flora | next=flora+light | m=pine:1
+// pines: flared skirts of needles, each ring a little shorter
+const needle=wools('{{TREE:2f6b4a 3a7c54 28593f 4a8c60}}'),trunkC=wools('6a4a34 5c4030'),snowy={{0^sunland|1^snowland}},pine=plant(g=>{part(g,[0,0,0],limb([[0,-.2,0,.22],[0,1.2,0,.16],[0,5,0,.04]],.1),()=>trunkC(),.13,undefined,{});tuft(g,2600,i=>{const u=(i/2600)**.7,y=5.2-4.4*u,k=(u*7)%1,r=(.12+1.55*u)*(.55+.45*k),a=i*2.39996;return[V(cos(a)*r*.75,y-.25*k,sin(a)*r*.75),V(cos(a),-.55+off()*.2,sin(a)),.03,.42,snowy&&k<.4&&rnd()<.7?new THREE.Color('#ffffff'):needle()]},{ply:6,wind:.02})});spread({{16|20|24}},12,34,(x,y,z)=>pine(x,y,z,.8+.7*rnd()));
+@@ palm | f=flora | next=flora+light | m=palm:1
+// palms: a curved trunk, fronds that arc from one crown
+const frond=wools('{{TREE:3f9a4a 2f8440 58b058 7ac060}}'),coir=wools('b08a5a 9c7848 c49c6a'),palm=plant(g=>{part(g,[0,0,0],limb([[0,-.2,0,.2],[.18,1.2,0,.15],[.55,2.6,0,.12],[1.0,3.7,0,.1]],.05),()=>coir(),.1,undefined,{});for(let f=0;f<11;f++){const a=f*TAU/11+.3*off(),l=1.5+.4*rnd();tuft(g,90,i=>{const u=(i>>1)/45,s=i%2?1:-1,x=cos(a)*u*l,z=sin(a)*u*l;return[V(1+x,3.75+.75*u-1.45*u*u,z),V(cos(a)*.7-sin(a)*s,-.35-u*.4,sin(a)*.7+cos(a)*s),.022,.5*(1-u*.6),frond()]},{ply:5,wind:.03,glow:.06})}});for(const[r,n]of[[{{6.6|7.0|7.4}},3],[17,GO.surf[0]>12?0:8]])for(let i=0;i<n;i++){const a=i*TAU/n+1.1+off()*.5;palm(r*cos(a)*1.12,ground(r*cos(a)*1.12,r*sin(a)*1.12),r*sin(a)*1.12,.75+.35*rnd(),-a+PI+off())}
+@@ cactus | f=flora | next=flora+light | m=cactus:1
+const ribs=wools('{{TREE:3f7a44 4c8c50 356a3c 5c9c58}}'),cactus=plant(g=>{const B=limb([[0,-.2,0,.3],[0,2.6,0,.27]],.1);for(const[y,s,h]of[[1.1,1,1],[1.5,-1,.8]])B.push(...limb([[0,y,0,.17],[s*.62,y+.1,0,.17],[s*.66,y+.2+h,0,.15]],.1));part(g,[0,0,0],B,t=>ribs().multiplyScalar(sin(Math.atan2(t.n.z,t.n.x)*9)>0?1.1:.75),.1,undefined,{});tuft(g,420,i=>{const a=rnd()*TAU,y=rnd()*2.8;return[V(cos(a)*.28,y,sin(a)*.28),V(cos(a),.1,sin(a)),.006,.11,new THREE.Color('#fff2d0')]},{ply:0})});spread({{12|15|18}},11,32,(x,y,z)=>cactus(x,y,z,.7+.8*rnd()));
+@@ mushrooms | f=flora | next=flora+light | m=mushroom:1
+const capC=wools('{{FLOWER:d83a2c e8483a c42c24}}'),gill=wools('fff2dc f4e4c8'),mushroom=plant(g=>{part(g,[0,0,0],limb([[0,-.1,0,.2],[.05,.9,0,.14]],.05),()=>gill(),.06,undefined,{});part(g,[.05,.95,0],limb([[0,0,0,.6],[0,.03,0,.6]],.05),t=>t.n.y<-.2?gill():cell(t.l.x*4,t.l.y*4,t.l.z*4)<.33?gill():capC(),.07,mat4(0,0,0,0,0,0,1,.55,1),{fuzz:1,glow:.12})});spread({{26|32|38}},9.6,28,(x,y,z)=>mushroom(x,y,z,.5+2.2*rnd()**3));for(const[x,z]of[[1.5,-1.5],[-1.3,1.7],[-1.8,-.6]])mushroom(x,ground(x,z),z,.35+.4*rnd());
+@@ crystals | f=flora | next=flora+light | m=crystal:1
+const gem=wools('{{FLOWER:c86af0 7ad8f8 f07ac8 a48af8}}'),spire=plant(g=>{for(let i=0;i<6;i++){const a=i*2.4,h=1.5-i*.18;const c=gem();part(g,[cos(a)*.16*i,0,sin(a)*.16*i],limb([[0,-.2,0,.19],[cos(a)*.1*i,h,sin(a)*.1*i,.15],[cos(a)*.12*i,h+.32,sin(a)*.12*i,.02]],.02),t=>c.clone().multiplyScalar(.8+.5*abs(sin(Math.atan2(t.n.z,t.n.x)*3))),.06,undefined,{glow:.35})}});spread({{16|20|24}},9.6,26,(x,y,z)=>spire(x,y,z,.6+1.5*rnd()**2));
+@@ grass | f=flora | next=flora+light | m=grass:1
+const blade=wools('{{GROUND:86b348 6f9e3a a4c860 5d8a31}}');tuft(scene,{{11000|12000|13000}},i=>{const r=i%3?1.1+10*sqrt(rnd()):1+27*rnd(),a=rnd()*TAU,x=r*cos(a),z=r*sin(a),y=ground(x,z);return[V(x,y<-.12?-9:y-.05,z),V(off()*.5,1,off()*.5),.009+r*.001,(.12+.22*rnd()*rnd()+.05*sin(x*2)*cos(z*1.7))*(1+r*.04),blade()]},{ply:9,wind:.12,glow:.1});
+@@ gold grass | f=flora | next=flora+light | m=goldgrass:1
+const straw=wools('{{GROUND:e6bb62 d7a648 f0cf84 c69743}}');tuft(scene,{{11000|12000|13000}},i=>{const r=i%3?1.1+11*sqrt(rnd()):1+30*rnd(),a=rnd()*TAU,x=r*cos(a),z=r*sin(a);return[V(x,ground(x,z)-.05,z),V(off()*.5,1,off()*.5),.009+r*.001,(.2+.36*rnd()*rnd()+.08*sin(x*2)*cos(z*1.7))*(1+r*.03),straw()]},{ply:9,wind:.1,glow:.1});
+@@ flowers | f=flora | next=flora+light | m=flower:1
+const petal=wools('{{FLOWER:ff6a9a ffb0d0 ffd84a c88af8 ffffff}}'),stem=wools('4c8a3a 5c9a44'),spots=Array.from({length:{{240|300|360}}},()=>{const r=1.6+17*rnd()**1.3,a=rnd()*TAU,x=r*cos(a),z=r*sin(a);return[x,ground(x,z),z,.25+.25*rnd(),petal()]}).filter(p=>p[1]>-.1);tuft(scene,spots.length,i=>{const[x,y,z,h]=spots[i];return[V(x,y,z),V(0,1,0),.012,h,stem()]},{ply:5});
+tuft(scene,spots.length*8,i=>{const[x,y,z,h,c]=spots[i>>3],a=(i&7)*TAU/8;return[V(x,y+h,z),V(cos(a),.35,sin(a)),.018,.055,c]},{ply:3,glow:.12});shiny(scene,spots.map(([x,y,z,h])=>[x,y+h+.02,z,.03,'#f8c030']));
+@@ coral | f=flora | next=flora+light | m=coral:1
+const reef=wools('{{FLOWER:ff5a7a ff8a4a c85af0 ffd05a}}'),kelp=wools('3f8a4a 5a9c3a 2c7048'),coral=plant(g=>{const c=reef(),B=[];(function grow(p,d,l,r,n){const e=p.clone().addScaledVector(d,l);B.push(...limb([[...p,r],[...e,r*.8]],.04));if(n)for(let i=0;i<2+(n>1);i++)grow(e,d.clone().add(V(off()*1.7,.25,off()*1.7)).normalize(),l*.8,r*.78,n-1)})(V(0,-.1,0),V(0,1,0),.42,.11,3);part(g,[0,0,0],B,()=>c.clone().multiplyScalar(.8+.4*rnd()),.055,undefined,{glow:.15})}),coral2=plant(g=>{const c=reef();part(g,[0,.1,0],limb([[0,0,0,.4],[0,.05,0,.4]]),t=>sin(cell(t.l.x*3,t.l.y*3,t.l.z*3)*26)>0?c.clone():c.clone().multiplyScalar(.55),.05,undefined,{glow:.12})});
+spread({{26|32|38}},3.2,20,(x,y,z,i)=>(i%3?coral:coral2)(x,y,z,.6+1.0*rnd()));tuft(scene,1500,i=>{const a=(i%60)*2.4,r=8+(i%60)*.28,x=r*cos(a)+off()*.8,z=r*sin(a)+off()*.8;return[V(x,ground(x,z),z),V(off()*.2,1,off()*.2),.05,1.6+2.2*rnd(),kelp()]},{ply:7,wind:.05});
+@@ rocks | f=flora | next=flora+light | m=rock:1
+const slate=wools('8c8898 7a7688 9c98a8 6c687a'),stone=plant(g=>part(g,[0,.1,0],limb([[-.2,0,0,.36],[.25,.06,.1,.28]],.2).concat(limb([[0,.2,-.1,.24],[.1,.2,-.1,.22]],.2)),t=>slate().multiplyScalar(t.n.y>.6?1.15:.9),.085,undefined,{}));spread({{14|18|22}},4.2,24,(x,y,z)=>stone(x,y,z,.35+1.4*rnd()**2));
+@@ towers | f=flora | next=flora+light | m=city:1
+// a street of knitted blocks with lit windows
+const lamp=wools('ffe08a ffd060 fff0b8'),brick='b84a5a c85868|3a6a9a 487ab0|c88a3a d89a48|5a4a8a 6a5aa0|3a8a7a 489c8a'.split('|');for(let i=0;i<{{16|18|20}};i++){const a=i*TAU/18,r=16+3*(i%2),w=2.2,h=4+rnd()*6,W=wools(brick[i%5]),L=[];for(const[nx,nz]of[[-1,0],[0,-1],[0,1]])for(let y=0;y<h;y+=.27)for(let u=-w;u<w;u+=.27){const lit=(y%1.35)>.5&&(abs(u)%1.35)>.5&&sin(i*7+floor(y/1.35)*3+floor(u/1.35)*5)>-.3;L.push(item(V(nx?nx*w:u,y,nz?nz*w:u),V(nx,0,nz),UP,[.32,.3,.2],lit?lamp():W()))}const g=new THREE.Group();g.position.set(r*cos(a),0,r*sin(a));g.rotation.y=-a;scene.add(g);sew(L,COARSE,{glow:.1},g)}
+@@ planets | f=flora | next=flora+light | m=planet:1
+const orbs=[[-26,20,-40,5,'e8a050 f0c078 c87838',1],[30,26,-26,3,'6ac8d8 8adce8 4aa8c0',0],[10,34,36,4,'d86ab0 e88ac8 b84a90',1]];for(const[x,y,z,r,c,ring]of orbs){const W=wools(c),g=part(scene,[x,y,z],limb([[0,0,0,r],[0,.1,0,r]]),t=>sin(t.l.y*3/r*2+sin(t.l.x)*.6)>.2?W().multiplyScalar(.75):W(),r*.075,undefined,{glow:.18});if(ring)tuft(g,900,i=>{const a=i*2.39996,k=r*(1.45+.5*rnd());return[V(cos(a)*k,0,sin(a)*k),V(-sin(a),0,cos(a)),.06,r*.26,W()]},{glow:.3});acts.push(t=>g.rotation.set(.35,t*.06,.2))}
+@@ clouds | f=flora | next=flora+light | m=cloud:1
+const fleece=wools('ffffff f4eefc fde8ee'),cloud=plant(g=>{for(let i=0;i<7;i++){const s=knit(limb([[0,0,0,.8],[.05,0,0,.8]]),.26,mat4((i-3)*.75,.35*sin(i*2),off()*.9,0,i,0,1-.13*abs(i-3)));for(const t of s)t.c=fleece();sew(s,COARSE,{glow:.16,fuzz:1},g)}});for(let i=0;i<{{6|7|8}};i++){const a=i*2.4,r=26+i*3,c=cloud(r*cos(a),10+i%3*3.4,r*sin(a),1.3+.8*rnd(),-a+PI/2);acts.push(t=>c.position.set(r*cos(a+t*.006),c.position.y,r*sin(a+t*.006)))}
+@@ light | f=light | b=.8 | next=sky2
+// light: the star is the key, the sky fills, fog takes the horizon's colour
+let KEY;function light({sky,glow,sun,tint='ffffff f6f1ff fffaf0',fog,key,fill,hemi}){const S=V(...sun);paintSky(sky,glow,S);scene.background=new THREE.Color('#'+sky.slice(0,6));scene.fog=new THREE.Fog('#'+fog[0],fog[1],fog[2]);const s=star(tint);s.position.copy(S);s.scale.setScalar(S.length()*.1);acts.push(t=>{s.position.copy(S).add(cam.position);s.lookAt(cam.position);s.rotateZ(.05*sin(t*.4))});scene.add(s);
+  KEY=new THREE.DirectionalLight('#'+key[0],key[1]);KEY.castShadow=true;KEY.shadow.mapSize.set(2048,2048);KEY.shadow.bias=-.002;KEY.shadow.normalBias=.04;Object.assign(KEY.shadow.camera,{left:-9,right:9,top:9,bottom:-9,far:50});const d=S.clone().normalize();d.y=max(d.y,.42);d.normalize().multiplyScalar(22);
+  acts.push(t=>{const p=hero.at(t);KEY.target.position.copy(p);KEY.position.copy(p).add(d)});const F=new THREE.DirectionalLight('#'+fill[0],fill[1]);F.position.set(-d.x,9,-d.z);scene.add(KEY,KEY.target,F,new THREE.HemisphereLight('#'+hemi[0],'#'+hemi[1],hemi[2]))}
+@@ snowing | f=air | next=air+roll | m=snowing:1
+tuft(scene,{{1400|1700|2000}},i=>{const r=34*sqrt(rnd()),a=rnd()*TAU;return[V(r*cos(a),13+rnd(),r*sin(a)),V(off(),1,off()),.022,.05,new THREE.Color(white)]},{ply:0,fall:1,glow:.5});
+@@ raining | f=air | next=air+roll | m=raining:1
+tuft(scene,{{1600|1900|2200}},i=>{const r=30*sqrt(rnd()),a=rnd()*TAU;return[V(r*cos(a),13+rnd(),r*sin(a)),V(.12,1,0),.006,.55,new THREE.Color('#cfe4ff')]},{ply:0,fall:9,glow:.4});
+@@ petals | f=air | next=air+roll | m=petal:1
+const drift=wools('{{FLOWER:ffb0d0 ff8ab8 ffd8e8 ffffff}}');tuft(scene,{{700|900|1100}},i=>{const r=26*sqrt(rnd()),a=rnd()*TAU;return[V(r*cos(a),12+rnd()*2,r*sin(a)),V(off(),off(),off()),.045,.1,drift()]},{ply:2,fall:.8,glow:.2});
+@@ fireflies | f=air | next=air+roll | m=firefly:1
+const bugs=shiny(scene,Array.from({length:{{120|150|180}}},()=>{const r=1.5+18*rnd(),a=rnd()*TAU;return[r*cos(a),.3+3*rnd(),r*sin(a),.018,'#ffe880']}));bugs.material=new THREE.MeshBasicMaterial({color:new THREE.Color(3,2.4,.8)});acts.push(t=>bugs.position.set(.5*sin(t*.5),.3*sin(t*.8),.5*cos(t*.4)));
+@@ bubbles | f=air | next=air+roll | m=bubble:1
+const air=shiny(scene,Array.from({length:{{160|190|220}}},()=>{const r=1+16*rnd(),a=rnd()*TAU;return[r*cos(a),rnd()*9,r*sin(a),.015+.05*rnd()**3,'#d8f6ff']})),air2=air.clone();scene.add(air2);acts.push(t=>{const y=t*.5%9;air.position.set(.2*sin(t),y,0);air2.position.set(-.2*sin(t),y-9,0)});
+@@ roll | f=roll | b=.8 | next=open
+// the film
+@@ open low | f=open | next=meet | m=low:1
+SHOTS.push([{{7|8|9}},[{{.7|.9|1.1}},{{.3|.4|.5}}],[.1,.24],[2.9,2.3],.5,.3,1,{{34|36|38}}]);
+@@ open wide | f=open | next=meet | m=wide:1
+SHOTS.push([{{8|9|10}},[{{1.3|1.5|1.7}},{{.9|1.0|1.1}}],[.5,.95],[6.4,4.6],.45,.45,1,{{38|40|42}}]);
+@@ open crane | f=open | next=meet | m=crane:1
+SHOTS.push([{{8|9|10}},[{{-.5|-.7|-.9}},{{-1.1|-1.3}}],[2.6,.55],[4.8,3],.5,.6,1,{{36|38|40}}]);
+@@ track side | f=meet | next=close | m=track:1
+SHOTS.push([{{7|8|9}},[{{1.4|1.5|1.7}},{{1.1|1.25}}],[.42,.6],[2.7,2.3],.5,1.6,1,{{34|36|38}}]);
+@@ track front | f=meet | next=close | m=track:.6
+SHOTS.push([{{6|7|8}},[{{-.3|-.4|-.5}},{{.1|.2}}],[.3,.5],[3.2,2.2],.55,1,1,{{32|34|36}}]);
+@@ arc | f=meet | next=close | m=orbit:1
+SHOTS.push([{{8|9|10}},[-1.9,{{-.6|-.5|-.4}}],[.8,.45],[2.9,2.4],.5,.7,1,{{34|36}}]);
+@@ close face | f=close | next=turn | m=closeup:1
+SHOTS.push([{{6|7|8}},[{{.6|.7|.8}},{{.3|.4}}],[.86,.9],[1.15,.8],.84,1.5,1,{{28|30|32}}]);
+@@ close rack | f=close | next=turn | m=closeup:.7 rackfocus:1
+SHOTS.push([{{7|8|9}},[{{-.7|-.8}},{{-.4|-.5}}],[.78,.86],[1.3,.95],.82,5,1,{{26|28|30}}]);
+@@ behind | f=turn | next=high | m=follow:1
+SHOTS.push([{{6|7|8}},[{{2.7|2.9}},{{3.2|3.4}}],[.75,1.15],[2.4,3.1],.6,.8,1,{{36|40|44}}]);
+@@ worm | f=turn | next=high | m=low:.8
+SHOTS.push([{{5|6|7}},[{{1.9|2.1}},{{1.5|1.6}}],[.06,.12],[1.9,1.6],.6,1,1,{{42|46}}]);
+@@ high arc | f=high | next=last | m=orbit:.8
+SHOTS.push([{{8|9|10}},[{{-2.4|-2.2}},{{-1.2|-1.0}}],[1.5,1.9],[4.4,3.8],.4,1,1,{{36|38|40}}]);
+@@ drone | f=high | next=last | m=drone:1
+SHOTS.push([{{8|9|10}},[{{2.6|2.8}},{{2.0|2.2}}],[4.2,2.4],[6.5,5],.3,1,1,{{38|40|42}}]);
+@@ last wide | f=last | next=score+finish | m=wide:.6
+SHOTS.push([{{8|9|10}},[{{.8|1.0}},{{1.3|1.5}}],[.4,.8],[2.6,6.2],.5,1,1.2,{{36|38|40}}]);
+@@ last star | f=last | next=score+finish | m=star:1
+SHOTS.push([{{9|10}},[{{.2|.4}},{{-.2|-.3}}],[.3,.36],[3.4,4.6],.62,1,6,{{34|36|38}}]);
+@@ finish | f=finish | b=.8 | next=fileend
+roll();
+</script></body></html>

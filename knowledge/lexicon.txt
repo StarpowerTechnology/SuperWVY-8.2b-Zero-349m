@@ -1,0 +1,84 @@
+greet: hi hey hello yo sup hiya heya howdy wassup greetings
+thanks: thanks thank thx ty dope fire beautiful awesome amazing sick perfect incredible nice cool love gorgeous
+bye: bye goodbye later cya goodnight peace
+yes: yes yeah yep yup sure ok okay bet aight word
+ask: what why how explain describe teach which does should think thoughts opinion talk discuss understand mean whats hows
+tell: tell
+about: about
+neg: no without remove delete except not dont stop
+adder: add another plus
+swapper: change swap replace turn
+silent: who do did and , up in on at with by from through under over
+make: make create build generate render draw design give show write animate knit craft want imagine need sketch
+edit: it change add remove no without turn instead swap replace keep now switch edit adjust less without this that these them its him her
+more: more continue why else further deeper elaborate another go example keep
+story: story stories film movie tale narrative plot script screenplay
+music: music song tune melody chord chords beat track compose soundtrack score harmony synth instrument piano
+midi: midi notes
+sad: sad sadder melancholy lonely moody gloomy heartbroken somber
+calm: calm calmer softer slower soft gentle slow peaceful quiet lofi chill mellow sleepy ambient
+hype: upbeat fast faster happier energetic hype happy fun dancey bouncy hiphop trap house
+dreamy: dreamy dreamier dream dreams ethereal floaty surreal magical psychedelic trippy
+night: night midnight nighttime stars starry moonlight dark darkness
+sunrise: sunrise dawn morning
+sunset: sunset evening golden-hour sundown
+noon: noon day daytime daylight sunny midday bright afternoon
+dusk: dusk twilight
+aurora: aurora borealis
+storm: storm stormy thunder lightning overcast
+snowing: snow snowing snowy snowfall blizzard snowflakes
+raining: rain raining rainy
+petal: petals petal cherry confetti
+firefly: fireflies firefly
+bubble: bubbles bubble
+low: low heroic
+wide: wide epic landscape establishing
+crane: crane
+orbit: orbit around circle circling
+closeup: closeup close-up close portrait
+rackfocus: rack
+drone: drone aerial above overhead
+follow: follow behind
+yarn: yarn wool stitch stitches stitched knit knitted knitting crochet crocheted thread fuzz twist
+material: material materials texture textures surface roughness glass metal realistic realism
+paint: paint painted painting paintings brush brushstroke strokes stroke skies
+star: star sun logo
+light: light lighting lights lit shadow shadows glow lamp rim
+color: color colors colour colours palette palettes hue saturation contrast
+compose: composition compose framing frame layout balance silhouette negative-space
+camera: camera cameras cinematography cinematographer cinematic shot shots shoot filming handheld dolly
+focus: focus lens lenses focal blur bokeh depth-of-field aperture dof
+editing: editing editor cut cuts cutting montage transition transitions pacing premiere capcut
+vfx: vfx effect effects special explosion explosions particles compositing cgi greenscreen
+filmy: films movies filmmaking director directing directors hollywood filming
+character: character characters protagonist villain hero face faces rig skeleton personality
+people: people psychology human humans mind behavior behaviour brain emotion emotions memory motivation personality attention
+animate: animation animations animating animate motion movement move moves walkcycle keyframe keyframes easing loop
+physics: physics gravity spring springs collision collisions simulation simulate verlet velocity mass force momentum
+cloth: clothes clothing cloth fabric hair fur outfit fashion jacket denim silk hoodie locs shirt dress
+procedural: procedural procedurally generation generative noise random randomness perlin algorithm fractal seed
+threejs: three.js threejs three webgl instancing instanced mesh renderer javascript js code coding program programming html
+shader: shader shaders glsl fragment vertex uniform webgpu
+math: math maths mathematics trig trigonometry sine cosine vector vectors matrix matrices calculus derivative algebra geometry quaternion statistics probability integral
+ml: ml ai neural network networks transformer transformers attention gradient learning training train backprop embedding embeddings llm gpt overfitting weights model models
+self: you your yourself superwvy wvy built
+able: able can abilities capabilities capable help menu features
+limit: limits limit limitations wrong mistake mistakes cant bad weakness
+surreal: surreal surrealism surrealist dali magritte
+impression: impressionism impressionist monet renoir gogh vangogh degas
+baroque: baroque caravaggio rembrandt chiaroscuro renaissance
+ukiyo: hokusai ukiyo-e ukiyo japanese woodblock anime ghibli manga
+modern: modern bauhaus abstract kandinsky mondrian minimalism minimalist pop warhol picasso cubism basquiat
+styles: art artist artists style styles theory history aesthetic museum creative creativity
+nature: nature natural leaf leaves plants weather river seasons life real-life
+water: water wave waves ripple
+animal: animal animals creature creatures anatomy gait
+stuck: stuck block blocked uninspired inspiration inspired ideas idea motivation unmotivated
+feel: tired depressed anxious stressed overwhelmed hurt crying grief worried upset lost struggling burnout
+learn: learn study beginner begin improve practice start better curriculum course lesson tutorial steps
+critique: critique feedback review judge
+skate: skate skating skateboarding skatepark
+favorite: favorite favourite favorites fav best prefer
+light!: sunset sunrise dusk dawn twilight
+color!: sunset
+people!: feel feels feeling feelings afraid scared fear fears hide cry crying love lonely sad angry jealous happy

@@ -1,0 +1,140 @@
+@@ hi | f=start | next=hi2 | m=greet:1.3 ask:-.5
+{{yo|hey|hey hey|what's good}}, 
+@@ hi a | f=hi2 | next=end
+i'm SuperWVY. i make yarn worlds in three.js and i like talking about how they're built. {{what are we making?|what's on your mind?|got a scene in your head?}}
+@@ hi b | f=hi2 | next=end
+good to see you. give me a creature and a place and i'll stitch it up, or we can just talk about {{light|color|cameras|stories}}.
+@@ how are you | f=start | next=end | m=howru:4
+i'm good, {{thinking about skies|got violet on the brain|kinda want to knit a dragon}}. how about you?
+@@ thanks | f=start | next=end | m=thanks:1.6 make:-1 subj:-.6
+{{anytime|glad you like it|for sure}}. want to push it further, or start something new?
+@@ bye | f=start | next=end | m=bye:1.6
+{{later|catch you later|take it easy}}. go look at a real sky for a minute.
+@@ yes | f=start | next=end | m=yes:.9
+ok, say the word. name a creature and a place, or tell me what to change on the last one.
+@@ talk | f=start | next=idea | m=ask:2 tell:.5 about:.5 topic:.75 more:1.1 make:-.3 edit:-.3
+
+@@ lost | f=start | next=end | b=.7 | m=unk:.1
+{{hmm, that one's outside what i know.|not sure i caught that one.}} i'm good for {{light, color, cameras, story, music, math|skies, creatures, film, animation, feelings}} and making scenes. try something like a purple fox walking through snow at night.
+@@ i lost | f=idea | next=end | b=.6
+honestly i don't have a good answer for that. i know art, film, animation, music, nature, people, math and how i work. {{want to come at it from one of those?|ask me about one of those and i'll go deep.}}
+@@ make | f=start | next=subject | m=make:1 subj:.8 place:.3 act:.3 image:.2
+{{ok bet..|aight,|say less,}} {{i'm making|this one's|here's}} 
+@@ edit | f=start | next=subject | b=-3 | m=edit:1.3 make:.3 filefile:1.9 attr:.8 wxsky:.3 | e=editing:1
+{{ok, changing that and keeping the rest.|yep, same world with that changed.}} now it's 
+@@ make film | f=start | next=subject | m=story:1.4 make:.3 subj:.5 | e=story:1
+{{ok bet.. a little film.|aight, let's tell one.}} it stars 
+@@ tune | f=start | next=mood | m=music:1.4 midi:.8 make:.4 subj:-.8 tunefile:.3 sad:.9 calm:.9 hype:.9 dreamy:.9 ask:-.5 | e=tunefile:1
+{{ok bet..|aight,}} 
+@@ see | f=start | next=top | m=image:2.4 ask:.8 make:-1.6 edit:-.6
+i read light and color, not objects, so here's what i get: 
+@@ and | f=duo | next=subject2 | m=pair:2 add:2 second:2 | e=second:1
+ and 
+@@ solo | f=duo | next=act | b=.8
+
+@@ x go | f=xgo | next=wx | b=.8
+
+@@ no air | f=wx | next=after | b=.8
+.
+@@ wx snow | f=wx | next=after | m=snowing:1 | e=snowing:1
+, with snow coming down.
+@@ wx rain | f=wx | next=after | m=raining:1 | e=raining:1
+, in the rain.
+@@ wx petals | f=wx | next=after | m=petal:1 | e=petal:1
+, with petals drifting through.
+@@ wx fireflies | f=wx | next=after | m=firefly:1 | e=firefly:1
+, with fireflies out.
+@@ wx bubbles | f=wx | next=after | m=bubble:1 seabed:.5 | e=bubble:1
+, with bubbles rising.
+@@ left out | f=after | next=shell | m=unk:.6 told:-3
+ there was something in there i don't know how to make, so i left it out.
+
+```html
+@@ make other | f=start | next=subject | b=-1.8 | m=make:1.6 unk:.9 place:.3 act:.3 subj:-1.2 filefile:-.5 | e=told:1
+i don't know how to build one of those yet, and i'd rather say it than fake it. here's something i do know: 
+@@ film other | f=start | next=subject | b=-1.6 | m=story:2 make:.3 unk:.8 subj:-1 | e=story:1 told:1
+i don't have that character in me, so i'm casting somebody i do know. it stars 
+@@ just make | f=after | next=shell | b=.5
+
+
+```html
+@@ tell it | f=after | next=b1 | m=story:1
+
+
+@@ file end | f=fileend | next=n1
+```
+
+
+@@ mood soft | f=mood | next=tuneopen | m=calm:1 | e=calm:1
+a slow one in F major, soft and a bit sleepy. the chords go one, five, six, four, and the melody lands on chord notes on the strong beats and wanders between them.
+@@ mood sad | f=mood | next=tuneopen | m=sad:1 night:.3 | e=sad:1
+a sad one in A minor, slow, with a lot of air in it. it starts on the six chord feeling and never quite gets home until the last bar.
+@@ mood hype | f=mood | next=tuneopen | m=hype:1 skate:.5 a.skate:.5 | e=hype:1
+an upbeat one in G major, quick, with a bass that keeps pushing. good for rolling downhill.
+@@ mood dream | f=mood | next=tuneopen | m=dreamy:1 surreal:.5 | e=dreamy:1
+a dreamy one in D lydian. that raised fourth note is the floaty bit, it always sounds like it's looking up.
+@@ tune open | f=tuneopen | next=synth
+
+
+```html
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{{TITLE}} tune</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;height:100vh;background:#1b1030;color:#fff;font:15px Georgia,serif;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}nav{position:fixed;bottom:4vh;width:100%;display:flex;gap:12px;justify-content:center}button,a{font:inherit;color:#1b1030;background:#fff;border:0;border-radius:20px;padding:9px 20px;cursor:pointer;text-decoration:none}</style></head>
+<body><canvas></canvas><nav><button>Play</button><a download="superwvy.mid">Save MIDI</a></nav><script>
+@@ synth film | f=score | next=tempo | m=music:1
+// a score: chords are places, the melody walks between them
+@@ synth | f=synth | next=tempo
+// a score: chords are places, the melody walks between them
+@@ tempo soft | f=tempo | next=bars | b=.1 | m=calm:1
+const BPM={{66|70|74}},ROOT=65,SCALE=[0,2,4,5,7,9,11],CHORDS=[0,4,5,3];
+@@ tempo sad | f=tempo | next=bars | m=sad:1 night:.5
+const BPM={{58|62|66}},ROOT=57,SCALE=[0,2,3,5,7,8,10],CHORDS=[0,5,3,4];
+@@ tempo hype | f=tempo | next=bars | m=hype:1 a.skate:.5 a.run:.5
+const BPM={{112|118|124}},ROOT=55,SCALE=[0,2,4,5,7,9,11],CHORDS=[0,3,4,3];
+@@ tempo dream | f=tempo | next=bars | m=dreamy:1 dusk:.5
+const BPM={{72|76|80}},ROOT=62,SCALE=[0,2,4,6,7,9,11],CHORDS=[0,1,4,0];
+@@ bars | f=bars | next=player
+// scale steps, eight to a bar; a dash is a rest
+const TUNE='{{1|3|5}} {{-|2|4}} {{3|5}} - {{5|6}} {{-|4}} {{3|5|8}} - {{3|5|8}} {{-|6|7}} {{5|7}} - {{4|5}} {{-|3}} 2 - {{6|8}} {{-|7}} {{5|6}} - {{3|5}} {{-|4}} {{1|3}} - {{4|6}} {{-|5}} {{3|4}} - {{2|4}} {{-|3}} {{1|2}} - {{1|3|5}} {{-|2|4}} {{3|5}} - {{8|9}} {{-|7}} {{6|8}} - {{7|9}} {{-|8}} {{5|7}} - {{4|5}} {{3|4}} {{2|3}} - {{6|8}} {{-|5}} {{3|6}} - {{5|8}} {{-|6}} {{3|5}} - {{4|6}} {{-|2}} {{3|4}} - {{2|7}} - 1 -'.split(' ');
+const pitch=n=>ROOT+SCALE[((n%7)+7)%7]+12*Math.floor(n/7),NOTES=[],STEP=30/BPM;
+TUNE.forEach((s,i)=>s!=='-'&&NOTES.push([pitch(+s-1)+12,i,1.7,.32]));for(let b=0;b<8;b++){const c=CHORDS[b%4];[0,2,4].forEach((k,j)=>NOTES.push([pitch(c+k),b*8+j*.12,7.4,.13]));NOTES.push([pitch(c)-12,b*8,3.6,.3],[pitch(c+4)-12,b*8+4,3.4,.22])}
+@@ player | f=player | next=tunepage+scorestart
+let sound;const play=()=>{if(sound)return;sound=new AudioContext();const out=sound.createGain(),echo=sound.createDelay(2),back=sound.createGain();out.gain.value=.5;echo.delayTime.value=STEP*3;back.gain.value=.34;out.connect(sound.destination);out.connect(echo);echo.connect(back);back.connect(echo);back.connect(sound.destination);
+  const bar=start=>{for(const[n,at,len,vol]of NOTES){const t=start+at*STEP,o=sound.createOscillator(),p=sound.createOscillator(),g=sound.createGain(),f=sound.createBiquadFilter();o.type='triangle';p.type='sine';o.frequency.value=p.frequency.value=440*2**((n-69)/12);p.detune.value=6;f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(500,t+len*STEP+.2);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len*STEP+.5);o.connect(f);p.connect(f);f.connect(g);g.connect(out);o.start(t);p.start(t);o.stop(t+len*STEP+.6);p.stop(t+len*STEP+.6)}setTimeout(()=>bar(start+64*STEP),(start+64*STEP-sound.currentTime-1)*1000)};bar(sound.currentTime+.1)};
+@@ tune page | f=tunepage | next=tuneend | b=1 | m=filefile:-3
+// midi: note on, note off, and the time between them
+const vlq=n=>{const b=[n&127];while(n>>=7)b.unshift(n&127|128);return b},ev=NOTES.flatMap(([n,a,l,v])=>[[a,144,n,Math.round(40+v*200)],[a+l,128,n,0]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),track=[0,255,81,3,...[16,8,0].map(s=>Math.round(6e7/BPM)>>s&255)];let at=0;
+for(const[t,...m]of ev){const k=Math.round(t*240);track.push(...vlq(k-at),...m);at=k}track.push(0,255,47,0);const u32=n=>[n>>>24,n>>16&255,n>>8&255,n&255],file=new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,...u32(track.length),...track]);
+const link=document.querySelector('a');link.href=URL.createObjectURL(new Blob([file],{type:'audio/midi'}));document.querySelector('button').onclick=e=>{play();e.target.textContent='Playing'};
+// the picture: every note is a ball of wool, lit when it sounds
+const cv=document.querySelector('canvas'),c=cv.getContext('2d'),HUE=[340,20,45,160,190,265,300];(function draw(){const w=cv.width=innerWidth,h=cv.height=innerHeight,now=sound?(sound.currentTime-.1)/STEP%64:-9,g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a1458');g.addColorStop(.6,'#a83a78');g.addColorStop(1,'#ffb070');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(const[n,a,l,v]of NOTES){const x=w*(.05+.9*a/64),y=h*(.85-(n-40)/60),on=now>=a&&now<a+l,r=(6+v*34)*(on?1.5:1);c.strokeStyle='hsl('+HUE[n%7]+' 80% '+(on?82:60)+'%)';c.lineWidth=r/4;for(let k=0;k<5;k++){c.beginPath();c.ellipse(x,y,r,r*(.25+k*.17),k*.9+(on?now:0),0,7);c.stroke()}}requestAnimationFrame(draw)})();
+@@ tune end | f=tuneend | next=end
+</script></body></html>
+```
+
+hit play to hear it. save midi gives you a real .mid file to drop into your own setup. want it {{sadder|faster|dreamier|calmer}}?
+@@ j1 | f=join | next=idea | b=.95
+
+
+@@ j2 | f=join | next=idea | b=.6
+
+
+@@ j3 | f=join | next=ask | b=.54
+
+
+@@ spent | f=idea | next=ask | m=topic:.5
+that's about as deep as i go on that one, and i'd rather stop than make something up. 
+@@ seen | f=top | next=feels
+the top is mostly {{TOP}}, the middle is {{MID}} and the bottom is {{BOT}}. overall it's {{BRIGHT}}. 
+@@ feels sunset | f=feels | next=seeend | m=i0.orange:1 i0.pink:1 i0.red:1 i1.orange:.6 i0.yellow:.7
+it reads like the last warm half hour of the day, light coming in low.
+@@ feels night | f=feels | next=seeend | m=i0.black:1 i0.purple:.5 ib.dark:.6
+it reads like night, or a room with one lamp on.
+@@ feels day | f=feels | next=seeend | m=i0.blue:1 i0.teal:1 i0.white:.6 ib.bright:.4
+it reads like open daylight, cool from above.
+@@ feels flat | f=feels | next=seeend | b=.4
+it reads soft and even, no strong direction to the light.
+@@ see end | f=seeend | next=end
+ if you want, say make a wolf in this light and i'll build the sky from those colors.
