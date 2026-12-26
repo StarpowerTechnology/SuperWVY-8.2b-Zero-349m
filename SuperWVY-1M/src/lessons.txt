@@ -1,0 +1,225 @@
+# vectors | math | vector vectors dot product normalize length direction
+A vector is a list of numbers you can read as an arrow. (3, 4) means three right and four up, and its length is the square root of 9 + 16, which is 5. Adding arrows puts them tip to tail. Scaling stretches them.
+The dot product a·b = ax·bx + ay·by + az·bz tells you how much two arrows agree. For arrows of length 1 it is the cosine of the angle between them: 1 is the same way, 0 is a right angle, -1 is opposite. That one number lights a scene, because a surface facing the lamp has a dot product near 1.
+The cross product gives a third arrow at right angles to the first two. It is how a triangle finds the way it faces.
+Try: work out the dot product of (1, 0, 0) and (0.6, 0.8, 0). You should get 0.6, which is an angle of about 53 degrees.
+# trig | math | sine cosine sin cos trigonometry waves oscillation angle radians circle
+Walk around a circle of radius 1. Your height above the middle is the sine of the angle, and your distance to the side is the cosine. That is all they are.
+Because a circle repeats, sine repeats, so it is the cheapest motion there is. y = A·sin(w·t + p) has three knobs: A is how far, w is how fast, p is where in the cycle you start. Give a hundred blades of grass the same A and w but a different p and you have wind.
+Add a second sine at 2.3 times the speed and half the size and the motion stops looking mechanical, because the two only line up rarely. That is how the handheld camera in WVY World films moves.
+Try: x = cos(t), z = sin(t) moves something round a ring. Change one speed to 2 and it draws a figure eight.
+# matrices | math | matrix matrices transform transformation linear algebra
+A matrix is a machine that moves space. Its columns say where the x, y and z arrows end up, and every other point follows, because every point is built from those three.
+Multiplying matrices means doing one move and then another, read from right to left. Order matters: turn then step forward is not the same as step forward then turn.
+In 3D graphics a 4 by 4 matrix is used so that sliding fits into the same machine. A finger bone's matrix is shoulder times elbow times wrist times finger, which is why moving the shoulder carries the hand.
+Try: turn a book a quarter turn left, then tip it forward. Now do it in the other order. It ends up somewhere else.
+# calculus | math | calculus derivative derivatives integral integrals slope gradient rate of change
+A derivative answers: right now, how fast is this changing? Position's derivative is velocity, and velocity's is acceleration. To find it, take a tiny step and divide the change by the step. For f(x) = x squared the answer is 2x.
+An integral goes the other way: it adds up many tiny pieces. Add velocity times a small slice of time, over and over, and you get position. Every game loop is an integral.
+The gradient is the derivative when there are many inputs. It is an arrow pointing the steepest way up. Follow it backwards and you go downhill, which is how neural networks learn and how a stitch slides onto the surface of a knitted animal.
+Try: slope of x squared at 3, using a step of 0.01. (9.0601 - 9) / 0.01 = 6.01, very near 6.
+# probability | math | probability statistics chance random bayes distribution average variance
+Probability is a number from 0 to 1 for how much you expect something. All the options together add to 1.
+Two ideas do most of the work. The average is where the pile balances. The variance says how wide the pile is. When many small random things add up, the total falls in a bell shape, whatever the small things looked like.
+Bayes' rule says how to change your mind: new belief is proportional to old belief times how well it predicts what you just saw. If an illness affects 1 in 1,000 and a test is 99% right both ways, a positive result still means only about a 9% chance, because the healthy people are so many.
+In art, pure randomness clumps. Artists usually want randomness with elbow room, so spread points on a spiral and then nudge them.
+# noise | procedural | noise perlin procedural generation procedurally texture fbm
+Noise is randomness with neighbours that agree. Put a random value on every grid corner, then blend smoothly between corners. Now nearby points are similar and far ones are unrelated, which is how hills, clouds and marble behave.
+Stack it: add a copy at twice the detail and half the strength, then again. That is called fractal noise, and it gives big shapes with small roughness on top.
+Bend it: feed noise into the position you ask noise about. Straight veins turn into marble. With sin(x + 5·noise) you get stone, with rings of distance plus noise you get malachite.
+The rule for procedural work is to store the recipe and not the result. A seed and twenty lines can hold a forest.
+Try: ask me for a marble fox and then a malachite one. They share the same noise and differ in the last line.
+# sdf | procedural | sdf distance field distance fields smooth union raymarching implicit
+A distance field is a function that answers one question for any point in space: how far is the nearest surface? For a ball it is the distance to the centre minus the radius.
+The magic is in joining. The smaller of two distances is both shapes together. A smooth version of that minimum melts them into each other, like clay. That is how a WVY World animal gets a shoulder: a leg and a chest are two tapered tubes, melted together.
+To cover it in stitches, drop points on the rough tubes and slide each one along the gradient until the distance is zero. Then the stitch is on the skin, and the gradient is the way it faces.
+# gravity | physics | physics gravity velocity acceleration projectile falling motion simulation
+Keep two numbers for everything that moves: where it is and how fast it goes. Every step, forces change the speed, and then the speed changes the place. In that order it stays stable.
+v += g * dt;   p += v * dt;
+On Earth g is -9.81 metres per second squared. A jump that rises for 0.3 seconds also falls for 0.3 seconds, and its height is half g times 0.3 squared, about 44 centimetres. Animators feel this: small things fall in few frames, huge things take many, so slow falling makes something look big.
+Use a fixed step, such as 1/240 of a second, run as many times as the frame needs. If the step follows the frame rate, a slow computer makes a different world.
+Try: ask me for bouncing balls. It is these two lines plus a floor.
+# collisions | physics | collision collisions bounce impulse friction rigid body
+Collision has two halves: noticing, and answering. Two balls touch when the distance between centres is less than the two radii added.
+First push them apart, the light one more than the heavy one. Then fix the speeds. Take the speed at which they approach along the line between them, and give each a kick: J = (1 + e) · speed / (1/m1 + 1/m2). The number e is bounciness. 0 is clay and 1 is a perfect super ball. Wool is about 0.5.
+Friction is a small loss along the ground. Spin comes for free: a ball rolling at speed v turns v divided by its radius every second.
+Real scenes fail at stacking, so let things sleep once they are nearly still.
+# cloth | physics | cloth fabric drape fold verlet simulation garment curtain silk
+Cloth is a grid of points joined by threads that hate to change length. Verlet integration keeps the old position in place of a speed: new = p + (p - old) · 0.99 + gravity.
+Then repair the threads. For each pair of neighbours, measure the distance and move both halfway back to the right length. Do that about five times per step. More passes make stiffer cloth.
+Three kinds of thread give it character. Straight ones hold the weave. Diagonal ones stop it shearing. Ones that skip a point resist bending, so low values give silk and high values give canvas.
+For a body, push any point inside the skin back out to the surface, and take away some of its sliding speed so it hangs and does not slip off.
+Try: ask me for a velvet cloth. It drops a sheet on a ball with 2,116 points.
+# springs | physics | spring springs jelly soft body damping bounce wobble
+A spring pulls in proportion to how far it is stretched: F = -k·x. Add drag, F = -c·v, or it never stops.
+The ratio of the two is a personality. Little drag wobbles like jelly. Just enough drag, c = 2·sqrt(k·m), arrives as fast as possible with no overshoot, which is the right feel for a camera. More than that feels like honey.
+Follow with springs and things gain weight. A tail that chases the hips, a scarf that chases the neck and a camera that chases the fox all look alive because they arrive a little late.
+# water | physics | water waves ocean fluid buoyancy liquid
+Real water is expensive, so fake the part people see. Add three or four waves with different directions and lengths, and make long ones travel faster than short ones. In a true ocean wave, points move in circles, so the crest sharpens and the trough stays wide.
+Colour does more than shape. Deep water is dark and shallow water is light and green. Looking down you see in, and looking across you see the sky, so blend to the sky colour at low angles.
+Things float when the weight of water they push aside equals their own weight. Test a few points of the hull, push up by depth at each one, and add drag. The boat then rocks by itself.
+# threejs | three.js | three.js threejs scene camera renderer basics start beginner webgl
+Every three.js picture needs four things: a scene to hold objects, a camera to look, a renderer to draw, and a loop to do it again.
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100), gl = new THREE.WebGLRenderer({ antialias: true });
+gl.setSize(innerWidth, innerHeight); document.body.append(gl.domElement); camera.position.set(0, 1, 5);
+const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#e85d75', roughness: 0.4 })); scene.add(ball);
+scene.add(new THREE.DirectionalLight('#ffe8c8', 3).translateX(3).translateY(4), new THREE.HemisphereLight('#bcd4ff', '#806a5a', 1));
+gl.setAnimationLoop(t => { ball.position.y = Math.sin(t / 600) * 0.2; gl.render(scene, camera); });
+A mesh is a shape plus a surface. If the screen is black, check in this order: is there a light, is the camera inside the object, is the object in the scene?
+Try next: ask me how instancing works, then how shaders work.
+# instancing | three.js | instancing instanced instancedmesh performance optimize fast draw calls
+The graphics chip is quick at drawing and slow at being told what to draw. Ten thousand meshes is ten thousand orders. One InstancedMesh is a single order with ten thousand positions.
+const m = new THREE.InstancedMesh(geometry, material, count); m.setMatrixAt(i, matrix); m.setColorAt(i, color);
+A WVY World fox is about 29,000 stitches and hairs in only a handful of orders. The stitch is modelled once.
+Then save triangles. Use a four-sided stitch near the camera and a two-sided one far away. Turn frustumCulled off when a shader moves the copies, or they vanish at the screen's edge. If frames get slow, lower the pixel ratio before anything else, because pixels are usually the cost.
+# shaders | three.js | shader shaders glsl fragment vertex onbeforecompile
+A shader is a small program that runs once per point or once per pixel, all at the same time. The vertex shader decides where a point goes. The fragment shader decides what colour a pixel is.
+You rarely need to write one from nothing. Three.js lets you edit its own: material.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', '...'); }. You keep all the lighting and shadows and change one thing.
+Wind takes one line: transformed.x += wind * position.y * position.y * sin(time + worldX). The square of the height keeps the root still and lets the tip travel.
+Remember to patch the shadow material too, or the shadow of moving grass will stand still.
+# lighting | three.js | light lighting lights shadow shadows key fill rim three-point
+Start with one light and make it good. The key light gives form, and it should come from the side, or from behind for drama. Light from the camera flattens everything.
+Then the fill: weaker, from the other side and a different colour. Warm key and cool fill look like sun and sky, because that is what outdoor light is. Last the rim, from behind, which draws a bright line round the subject and lifts it off the background.
+Shadows glue things to the ground. A subject with no contact shadow floats.
+Keep the ratio in mind. Key to fill at 2 to 1 is friendly. At 8 to 1 it is a thriller.
+# materials | three.js | material materials pbr roughness metalness texture surface realistic quality
+Four numbers cover most of the world. Colour. Roughness, from mirror at 0 to chalk at 1. Metalness, which is almost always exactly 0 or 1. And clearcoat, a thin layer of varnish on top.
+What makes a surface believable is change. Real things are rougher where they are touched, darker in the hollows and lighter on worn edges. A single flat number looks like plastic.
+Metal has no colour of its own light, so it only looks like metal if it has something to reflect. Give it a sky or a bright room.
+Cloth is the opposite: it glows at the edges, where tiny fibres catch light. That is what sheen is for. Try the same animal in gold, velvet and jade, and watch which of the four numbers moved.
+# fur | three.js | fur hair grass feathers strands grow
+Fur is thousands of thin blades, each planted on the skin. For every blade you need five things: a root, a direction, a length, a thickness and a colour.
+Direction is the art. Fur leaves the skin at an angle and lies back toward the tail, so mix the way the surface faces with the way the coat flows. Length changes over the body: almost nothing on the nose, long on the neck and tail.
+Then break the order. Pick a few hundred hairs as leaders and let their neighbours lean toward them. The coat gathers into locks and stops looking like a brush.
+Make roots darker than tips. That one trick gives depth without any extra light.
+# rigging | animation | rig rigging bones skeleton ik inverse kinematics skinning character creating characters animals
+A rig is a tree of joints. Turn the hip and the knee, ankle and toes come along. Each point of skin listens to the joints near it, weighted by distance, so an elbow bends without a crease.
+For legs, work backwards. Decide where the foot should be and solve for the knee. With thigh a, shin b and distance d from hip to foot, the law of cosines gives the angle at the knee: cos k = (a² + b² - d²) / (2ab). Now the foot can stay nailed to the ground while the body moves, and nothing slides.
+Build animals from real landmarks. A dog's backward knee is its ankle. Eyes on the side belong to prey, eyes in front to hunters. Head size tells age: big head and low eyes read as young.
+# walkcycle | animation | walk cycle walking run gait locomotion animate
+A walk is a controlled fall. Four poses make it: contact, when the front heel lands; down, when the body is lowest; passing, when one leg swings by; and up, when the body is highest.
+Arms swing opposite to legs, and the hips and shoulders twist against each other. The head stays the steadiest of all.
+For four legs, a walk goes left hind, left front, right hind, right front, evenly spaced, with each foot on the ground about 60% of the time. In a trot, diagonal legs move together. In a gallop all four leave the ground.
+Speed must match stride: step length times steps per second. If they disagree, the feet skate.
+Personality is timing. A heavy animal has a long down, a proud one a long up, a tired one hardly lifts its feet.
+# principles | animation | animation principles squash stretch anticipation follow through easing timing spacing animations
+Of the twelve classic principles, five carry most of the weight.
+Anticipation: go the other way first. A fox crouches before it leaps. Squash and stretch: change shape but keep the volume. Follow through: the body stops and the ears and tail arrive later. Slow in and slow out: almost nothing in nature starts at full speed. Arcs: joints swing, so paths curve.
+Then there is appeal, which is clarity. If you filled the character in with black, could you still tell what it is doing?
+A good test for any move is to ask what it wants, what it does first, and what part of it arrives last.
+# composition | art | composition rule of thirds framing layout balance focal point
+Composition is deciding where the eye goes first, second and third.
+The eye goes to contrast. The brightest spot against the darkest, the sharpest edge, the only red thing, or a face. Put one of these where you want attention and calm the rest.
+Placing the subject a third of the way in leaves room for what it is looking at. Centring is for icons, symmetry and stillness. Neither is a rule, only a different feeling.
+Use three depths: something near and soft, the subject, something far. Lines such as a path, a branch or a gaze should lead to the subject and not off the page.
+Squint. If the picture still reads as three or four clear shapes, it works.
+# color | art | color colour color theory palette harmony hue saturation complementary
+Colour has three parts: hue, which family; value, how light; and saturation, how strong. Value does the drawing. Get it right in grey and almost any hue will work.
+Choose one colour to own the picture, one to support it and one small accent. About 60, 30 and 10 percent. If everything is strong, nothing is.
+Warm comes forward and cool falls back. Light and shadow should differ in temperature: warm sun, cool shade. Shadows that are only darker look dirty.
+Colours change with company. Grey beside orange looks blue. That is why WVY World skies can be odd colours and still feel real: every other colour in the scene was picked next to them.
+# style | art | art theory art style abstraction stylized advanced art methods taste originality
+Style is a set of decisions you make the same way every time. What do you exaggerate, what do you leave out, and what do you never fake?
+Realism copies light. Abstraction keeps what matters and drops the rest. Most strong work does both: it is true about one thing and free about the others. Knitted animals are free about material and strict about anatomy and light, so you believe them.
+Advanced practice is mostly restriction. Limit the palette, limit the material, limit the tool. A limit forces an invention.
+To find your own, collect twenty pictures you love, write down what they share that you did not expect, and make something that only follows that list.
+# wvystyle | art | wvy style wvy world my style my art style our style signature look
+WVY World is a handmade world filmed as if it were real. Its rules, taken from your repo:
+Everything is a stitch. Animals, ground, trees and clouds are made of small twisted yarn tubes laid over a smooth body, so there are no textures and no model files.
+The sky is a painting that never dries. About 7,500 strokes of one size sweep on, last 26 seconds and get painted over, and they circle the sun.
+The sun is a character, a white star with two tall eyes, traced from your logo.
+Anatomy stays true. Legs are solved from the foot up, skin is shared between bones, ears turn on their own.
+The camera is a person. It breathes, looks away, comes back, and pulls focus from the grass to the face. Blur is shallow but never so shallow that you lose the place.
+The page is almost empty. One line of help that fades, and the film takes over after three still seconds.
+I can do all of this because my weights hold the actual parts your scenes are built from, and the rules for putting them together.
+# lenses | film | camera lens lenses focal length depth of field aperture bokeh focus camera control
+A lens is a point of view. Wide, about 24 mm, puts you in the room and stretches space. Around 50 mm feels plain and honest. Long, 85 mm and up, flattens space and singles one thing out.
+To keep a face the same size with a longer lens you step back, so what really changes is distance. Close and wide is intimate and slightly uneasy. Far and long is watching.
+Depth of field gets thinner when the aperture opens, when the lens gets longer or when you move closer. Focus is an order to the viewer: look here now. Pulling it from a flower to a fox says the fox matters now.
+In my scenes: scroll zooms the lens, shift and scroll opens the aperture, drag looks, W A S D moves, and three still seconds gives the camera back to the film.
+# shots | film | shot shots filmmaking film making movies cinematography cinematic directing coverage angle
+Shots are sentences. A wide shot says where. A medium says what is happening. A close-up says what it feels like. Going from wide to close builds pressure, and cutting back to wide lets it go.
+Height is power. Look up at someone and they grow. Look down and they shrink. Eye level is respect.
+Move the camera only for a reason: to follow, to reveal, or because a feeling changed. A push in means something was understood. A slow pull back means someone is alone.
+Keep to one side of the line between two characters, so that left stays left. Cross it only when you want the audience to lose their footing.
+# editing | film | editing edit cut cuts montage pacing rhythm sound
+A cut works when the viewer already wants to see the next thing. So cut on a look, on a movement or on a question.
+Put two pictures side by side and people invent a link. A face and then soup reads as hunger. The same face and then a coffin reads as grief. The actor did nothing. The cut did it.
+Rhythm is contrast. Four quick shots mean nothing unless a long one came before. Hold a shot one beat longer than is comfortable and people start to look properly.
+Sound leads. Let the next scene's sound arrive before its picture, and the change feels like a thought and not a jump.
+# story | film | story storytelling plot structure three act screenplay narrative writing storyline
+A story is someone who wants something, cannot easily have it, and is changed by trying.
+Want is what they chase. Need is what they lack and do not know. The best endings give them one and make them give up the other.
+Act one: show the ordinary day, then break it. Act two: each try works a little and costs more, until the middle turns the goal inside out. Act three: the lowest point, then a choice that only the changed person could make.
+Join scenes with "but" and "so", never "and then". If you can swap two scenes, one of them is not doing anything.
+Try: ask me for a full story about any animal. I will write the cast, three acts and a film for it.
+# character | film | character development backstory motivation flaw arc personality
+Give a character a want, a wound, a wrong belief and a habit.
+The wound happened before the story. The wrong belief is the lesson they took from it: "if I need anyone, they leave". The habit is how it shows: always sits near the door. The story exists to prove the belief wrong.
+Show them deciding. We learn who people are by what they pick when both options cost something.
+Give them something they are good at. We forgive nearly anything in someone competent. Then give them one thing they are secretly bad at.
+In animation, put it in the body. A shy character takes up less space. A proud one arrives chest first.
+# psychology | mind | psychology people behave behavior behaviour think mind habit bias why do people
+People are less like judges and more like lawyers. Often the feeling comes first and the reasons are found after.
+Attention is narrow. People miss large things in plain sight when they are counting something else. Memory is rebuilt every time, so a confident memory can still be wrong.
+Loss weighs more than gain, which is why people hold on to things that no longer help. We copy others most when we are unsure. We judge ourselves by what we meant and others by what they did.
+Habits run on a loop of cue, action and reward. Changing the cue is easier than fighting the action.
+Averages are not people. These are tendencies measured in groups, and any one person can surprise you.
+# emotion | mind | emotion emotions feelings facial expression mood empathy
+An emotion is the body getting ready for something. Fear readies you to leave, anger to push, sadness to slow down and call for help, joy to do it again.
+On a face, watch the eyes and brows before the mouth. A smile that does not reach the eyes is a polite one. Real surprise is short, under a second or so.
+For animated characters, posture is louder than the face. Weight forward is interest and back is doubt. Breath is the quietest signal: quick and high for fear, low and slow for calm.
+How people show feelings differs between cultures and between persons, so treat any reading as a guess and check.
+# nature | nature | nature ecosystem ecology real life animals behavior in nature wildlife
+In nature almost every shape is an answer. Big ears on a desert fox let heat out and catch the sound of insects under sand. A flamingo is pink from what it eats. A musk ox carries two coats.
+Look for energy. Animals rest far more than they act, because food is hard won. So a true scene has long quiet and short, sudden effort.
+Look for the edge: shore, treeline, dusk. Two worlds meet there, so there is more food and more danger, and more to film.
+Nothing stands alone. When beavers dam a stream they make a pond, and the pond makes a place for frogs, herons and moose. Put one trace of someone else in every scene you build: a track, a feather, a chewed branch.
+# growth | nature | plants tree growth branching golden angle phyllotaxis fractal leaves flowers
+Plants grow by simple rules repeated. A branch goes a little way, splits, and each part does the same, thinner and shorter. Four or five rounds make a tree.
+Leaves and seeds follow one angle, about 137.5 degrees. Each new one turns that much from the last, and no leaf sits exactly over another. In code: angle = i * 2.39996, radius = sqrt(i). That line draws a sunflower.
+Thickness follows a rule Leonardo wrote down: the branches together are about as thick, in cross-section, as the limb they came from.
+Then bend it all. Light pulls up, weight pulls down, and wind from one side leaves the whole tree leaning.
+# neuralnet | ml | neural network networks neuron deep learning machine learning layers activation
+A neuron multiplies each input by a weight, adds them up and passes the sum through a bend, such as max(0, x). A layer is many neurons side by side. A network is layers on layers.
+The bend matters. Without it, any number of layers collapses into a single matrix.
+What layers do is move points around until a hard question becomes an easy one. Early layers find edges or word parts, later ones find eyes or meanings.
+Weights are only numbers. Usually nobody writes them: training does. I am an exception. My weights were calculated and written down directly from your repo, with no training. That makes me exact about what I hold and blank about what I do not.
+# training | ml | training gradient descent backpropagation loss optimizer adam learning rate epochs fine-tune finetuning
+Training is a loop: guess, measure how wrong, nudge every weight a little in the direction that would have been less wrong, repeat millions of times.
+The measure is the loss. For a language model it is how surprised it was by the real next word. Backpropagation finds, for every weight, which way is downhill, by using the chain rule from the output back to the input.
+The learning rate is the size of the nudge. Too big and it jumps about, too small and it never arrives. Warm up slowly, hold, then cool down.
+Watch a set of examples it never trains on. If training improves and that set gets worse, it is memorising.
+Data beats cleverness. Clean, varied examples of exactly what you want do more than a new architecture.
+# transformer | ml | transformer transformers attention llm language model gpt tokens embedding
+A language model reads tokens and gives a probability to every possible next one. Pick one, add it, repeat.
+Attention is the key part. Each token asks a question, called a query, and every earlier token offers a key and a value. Compare query with keys, turn the matches into weights that add to 1, and take that mix of values: softmax(QK^T / sqrt(d)) V. That is how "it" finds the fox three lines back.
+Between attention steps, a feed-forward layer looks things up, and much of what a model knows sits there as pairs of pattern and answer.
+I use attention to read your message, and pattern-and-answer weights to write. I do not have the deep stack of learned layers that lets a large model reason about anything.
+# howmade | ml | how were you made how were you built how do you work your weights without training who made you what are you
+I am SuperWVY-1M, a small language model whose weights were computed and never trained. There was no loss, no gradient and no training step.
+Reading: every phrase I know has a vector made by hashing its letters in groups of three. Your words are compared with all of them, so a typo still lands near the right idea. Position weights tie "gold" to the word it stands beside.
+Writing: I move through a very large table of states. Each state holds the next token and the weights of where to go next. At a branch, the ideas you mentioned push the odds, and a softmax picks one.
+Knowledge: the parts come from your WVY-World-Art repo, more than 500 objects, plus people, creatures, materials, cloth, physics and lessons that Claude wrote for me.
+What that means: I can combine those things in ways nobody wrote down, a jade elephant in the snow for instance. I cannot reason about something outside them, and I would rather say so than make it up.
+# prompting | ml | prompt prompting how to use tips better results instructions
+Name things. I follow subject, number, material, colour, movement, place, sky and camera, in any order: "three gold flamingos dancing on a beach at sunset, low angle".
+Put a material or colour next to the thing it belongs to. "A jade tiger and a pink owl" gives one of each.
+Then change it in small steps: "make the tiger marble", "add a dragon", "take away the owl", "make it snow", "closer camera".
+Ask for a story and I write the cast, three acts and the film. Ask for the whole trilogy and I write three complete films, which is well over 56,000 tokens.
+# clothes | character | clothes clothing fashion outfit costume design garment tailoring
+Start from how it hangs. Cloth touches the body at a few points, the shoulders, the hips, the bend of an elbow, and falls from there. Folds always start at a point of tension and spread out.
+There are few kinds of fold: straight pipes hanging from one point, a swag between two, zigzags where a sleeve is pushed up, and a spiral where a limb twists.
+Weight decides everything. Silk makes many small folds and moves late. Wool makes a few round ones. Denim holds the shape it had yesterday.
+For a character, let one garment tell the truth about them. A coat two sizes too big says more than a paragraph.
+Try: ask me for a girl with long black hair, a red coat and a yellow scarf, walking in the snow.
+# curriculum | guide | curriculum course syllabus learning path study plan where do i start
+Here is a path through everything I can teach. Say any name to open it.
+Weeks 1 and 2, seeing: composition, color, lighting, lenses.
+Weeks 3 and 4, first scenes: three.js basics, materials, instancing.
+Weeks 5 and 6, the math you need: vectors, sine and cosine, matrices, noise.
+Weeks 7 and 8, things that move: gravity, collisions, springs, cloth, water.
+Weeks 9 and 10, living things: rigging, walk cycle, animation principles, fur, plant growth, distance fields.
+Weeks 11 and 12, film: shots, editing, story, character, psychology, emotion.
+Side path, machine learning: probability, calculus, neural networks, training, transformers.
+Build one small thing for each lesson. Ask me for a scene that uses it, open the code, and change a number.

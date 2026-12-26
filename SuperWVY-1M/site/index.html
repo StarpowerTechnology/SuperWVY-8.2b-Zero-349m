@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SuperWVY-1M chat</title>
+<meta name="claude:search" content="A chat with SuperWVY-1M, a small language model with computed weights that runs in the browser. Type a request such as a jade tiger in the snow and it writes a complete three.js film that plays beside the chat, teaches lessons on art, film, math and machine learning, and writes stories. Three recorded chats are included. Dark teal page with a live 3D stage.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b2a36;--panel:#103948;--line:#23576a;--ink:#fdf3dd;--soft:#a9c9cc;--hot:#ffcf57;--hotink:#1b2a22}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;height:100dvh;display:grid;grid-template:minmax(0,1fr)/minmax(340px,30rem) minmax(0,1fr)}
+button{font:600 14px Figtree,system-ui;color:inherit;background:none;border:1px solid var(--line);border-radius:22px;min-height:40px;padding:0 16px;cursor:pointer}button:hover{border-color:var(--soft)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#side{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);background:var(--panel);height:100dvh}
+header{padding:18px 20px 12px;border-bottom:1px solid var(--line)}h1{font:700 26px/1.05 Gabarito,sans-serif;margin:0 0 4px}header p{margin:0;font-size:14px;color:var(--soft)}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none}nav button{flex:none;min-height:44px}nav [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#log{overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:18px}
+.u{align-self:flex-end;background:var(--hot);color:var(--hotink);padding:9px 15px;border-radius:18px 18px 4px 18px;max-width:86%;overflow-wrap:anywhere}
+.m{overflow-wrap:anywhere}.m>:first-child{margin-top:0}.m p,.m ul,.m ol{margin:0 0 10px}.m h3{font:700 21px/1.15 Gabarito,sans-serif;margin:16px 0 8px}.m h4{font:700 17px/1.2 Gabarito,sans-serif;margin:14px 0 6px}.m table{border-collapse:collapse;font-size:14px;margin:0 0 12px}.m td,.m th{text-align:start;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}.m ol,.m ul{padding-inline-start:22px}.m code{font-size:14px;color:var(--hot)}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--bg);margin:0 0 12px;overflow:hidden}.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.card pre{margin:0;padding:10px 14px;font:13px/1.45 ui-monospace,Menlo,monospace;color:var(--soft);height:92px;overflow:hidden;white-space:pre}.card pre.open{height:340px;overflow:auto}.card div{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}.card span{font-size:13px;color:var(--soft);flex:1 1 100%}.card .play{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
+.why{font-size:13px;color:var(--soft)}
+form{padding:12px 16px 16px;border-top:1px solid var(--line)}#tips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}#tips button{flex:none;font-weight:400}
+#row{display:flex;gap:8px}#q{flex:1;font:16px Figtree,system-ui;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:11px 18px;min-height:46px}#q::placeholder{color:var(--soft)}#go{background:var(--hot);color:var(--hotink);border-color:var(--hot);min-height:46px}
+</style>
+<section id="side">
+<header><h1>SuperWVY-1M</h1><p id="stat">Loading the weights</p><nav id="tabs" aria-label="Chats"></nav></header>
+<div id="log" aria-live="polite"></div>
+<form id="f"><div id="tips"></div><div id="row"><input id="q" autocomplete="off" aria-label="Message" placeholder="Ask for a scene, a story or a lesson" disabled><button id="go" disabled>Send</button></div></form>
+</section>
+<style>
+#stage{position:relative;height:100dvh;overflow:hidden;background:#071d26}#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cap{position:absolute;inset-inline:0;top:0;display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:14px}#cap button{background:#0b2a36cc}#hint{position:absolute;inset-inline:0;bottom:0;padding:18px 22px;background:#0b2a36e0;margin:0}
+@media(max-width:860px){body{grid-template:38dvh minmax(0,1fr)/minmax(0,1fr)}#stage{order:-1;height:auto}#side{height:auto}header{padding:12px 16px 10px}header h1{font-size:22px}nav{margin-top:8px}}
+</style>
+<main id="stage"><img id="still" src="cover.jpg" alt="A chestnut horse made of knitted stitches looks at the camera in front of a painted teal sky"><p id="hint">Films play here. This still is from “a horse running through the forest”.</p><div id="cap" hidden><button id="full">Full screen</button><button id="stop">Stop</button></div></main>
+<script src="forge.js"></script>
+<script>{
+const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), log=$('log'), wait=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r();}};requestAnimationFrame(f);setTimeout(f,60);});
+const TIPS=['a jade tiger in the snow, low angle','three gold flamingos dancing on a beach at sunset','two lava dragons flying over the moon','tell me a story about a wolf and a rabbit','the whole trilogy about a fox and an owl','explain cloth','show me the code for water','how were you made?','what can you make?','surprise me'];
+let model=null, busy=false, tab=0, live=[], recs=[], cfg=null, turn=0;
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
+function md(t){const out=[]; for(const b of t.split(/\n\n+/)){const L=b.split('\n'); if(!b.trim()) continue; if(/^#{1,2} /.test(b)){out.push('<h3>'+inline(b.replace(/^#+ /,''))+'</h3>');continue;} if(/^### /.test(b)){out.push('<h4>'+inline(b.slice(4))+'</h4>');continue;}
+  if(L.length>1&&L.every(l=>/^\|/.test(l))){const R=L.filter(l=>!/^\|\s*-/.test(l)).map(l=>l.replace(/^\||\|$/g,'').split('|').map(c=>inline(c.trim()))); out.push('<div style="overflow-x:auto"><table>'+R.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>');continue;}
+  if(L.every(l=>/^\d+\. /.test(l))){out.push('<ol>'+L.map(l=>'<li>'+inline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>');continue;} if(L.every(l=>/^- /.test(l))){out.push('<ul>'+L.map(l=>'<li>'+inline(l.slice(2))+'</li>').join('')+'</ul>');continue;} out.push(L.map(l=>'<p>'+inline(l)+'</p>').join(''));} return out.join('');}
+const split=s=>{const P=[],re=/```html\n([\s\S]*?)(\n```|$)/g; let l=0,m; while((m=re.exec(s))){if(m.index>l)P.push({t:s.slice(l,m.index)});P.push({c:m[1],done:!!m[2]});l=re.lastIndex; if(!m[2])break;} if(l<s.length)P.push({t:s.slice(l)}); return P;};
+const titleOf=c=>(c.match(/<title>(.*?)<\/title>/)||['','Scene'])[1].replace(/&amp;/g,'&'), kb=n=>n.toLocaleString('en-US');
+function play(code){stop(); const f=document.createElement('iframe'); f.title=titleOf(code); f.allow='fullscreen'; f.srcdoc=code; $('stage').prepend(f); $('still').hidden=$('hint').hidden=true; $('cap').hidden=false; setTimeout(()=>f.focus(),300);}
+function stop(){document.querySelector('#stage iframe')?.remove(); $('cap').hidden=true; $('still').hidden=false;}
+function still(src,text){$('still').src=src; $('hint').hidden=false; $('hint').textContent=text;}
+function draw(box,s,meta){box.innerHTML=''; let k=0; for(const p of split(s)){if(p.t!==undefined){const d=document.createElement('div'); d.innerHTML=md(p.t); box.append(...d.childNodes); continue;} const c=document.createElement('div'); c.className='card'; const shot=meta&&meta.shots&&meta.shots[k]; k++; c.innerHTML=`${shot?`<img src="${esc(shot)}" alt="Still from the film">`:''}<pre tabindex="0"></pre><div><span></span><button class="play">Play</button><button class="see">Code</button><button class="copy">Copy</button></div>`; const pre=c.querySelector('pre'), lines=p.c.split('\n'); if(p.done){pre.hidden=true; pre.textContent=p.c;} else pre.textContent=lines.slice(-5).map(l=>l.slice(0,120)).join('\n');
+    c.querySelector('span').textContent=p.done?`${titleOf(p.c)}. ${kb(p.c.length)} characters, one complete file.`:`Writing, ${kb(p.c.length)} characters so far`; const [a,b,d]=c.querySelectorAll('button'); a.disabled=b.disabled=d.disabled=!p.done; a.onclick=()=>play(p.c); b.onclick=()=>{pre.hidden=!pre.hidden; pre.classList.add('open'); b.textContent=pre.hidden?'Code':'Hide code';}; d.onclick=()=>navigator.clipboard.writeText(p.c).then(()=>{d.textContent='Copied';setTimeout(()=>d.textContent='Copy',1500);},()=>{d.textContent='Copy blocked';}); box.append(c);}
+  if(meta&&meta.why){const w=document.createElement('p'); w.className='why'; w.textContent=meta.why; box.append(w);}}
+const why=(i,S,n,ms)=>{const e=S?S.ents.map(e=>[e.n>1?e.n+'×':'',e.color,e.mat,e.obj.replace(/-/g,' '),e.move].filter(Boolean).join(' ')).concat(Object.entries(S.g).filter(([k,v])=>k!=='drift'||v!=='none').map(([k,v])=>k+' '+v)).join(', '):''; return `Read as ${i.name} (${Math.round(i.p*100)}%)${e?': '+e:''}. ${kb(n)} tokens${ms?` in ${(ms/1000).toFixed(1)} s`:''}.`;};
+const bubble=(c,t)=>{const d=document.createElement('div'); d.className=c; if(t!==undefined)d.textContent=t; log.append(d); return d;};
+async function ask(text){if(busy||!model||!text.trim())return; busy=true; $('go').disabled=true; if(tab!==0)show(0); const rec={u:text.trim(),s:''}; live.push(rec); bubble('u',rec.u); const box=bubble('m',''); log.scrollTop=log.scrollHeight; const t0=performance.now(); let n=0, info=null, code=false, last=0;
+  try{const it=model.chat(rec.u,{seed:(Date.now()^turn++*7919)>>>0,info:x=>info=x}); let r=it.next(); while(!r.done){let k=code?1400:7; while(k--&&!r.done){rec.s+=r.value; n++; r=it.next();} code=(rec.s.split('```').length%2)===0; const now=performance.now(); if(now-last>45){last=now; const near=log.scrollHeight-log.scrollTop-log.clientHeight<140; draw(box,rec.s); if(near&&tab===0)log.scrollTop=log.scrollHeight;} await wait();}
+    rec.meta={why:why(info.intent,info.S,n,performance.now()-t0)}; draw(box,rec.s,rec.meta); const C=split(rec.s).filter(p=>p.c); if(C.length&&tab===0)play(C[0].c);}catch(e){rec.s+='\n\nSomething broke while writing: '+e.message; draw(box,rec.s);} busy=false; $('go').disabled=false; if(tab===0)log.scrollTop=log.scrollHeight;}
+function show(i){tab=i; [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); log.innerHTML=''; $('f').hidden=i!==0; const T=i?recs[i-1].turns:live; if(i){const p=bubble('why',recs[i-1].note);} else if(!T.length){const d=bubble('m'); d.innerHTML=md('Type a request, or tap one of the ideas below. Name an animal, a finish, a colour, a movement, a place, a sky or a camera in any order.\n\nTo change the last scene, say “make it marble”, “add a dragon” or “closer camera”.');} for(const t of T){bubble('u',t.u); draw(bubble('m'),t.s,t.meta);} log.scrollTop=i?0:log.scrollHeight; if(i){stop(); const s=T.map(t=>t.meta.shots).flat().filter(Boolean)[0]; if(s)still(s,'Still from this chat. Press Play on any card to run the film.');}}
+$('tabs').innerHTML=['Your chat','Chat 1: scenes','Chat 2: lessons','Chat 3: a story'].map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join(''); [...$('tabs').children].forEach((b,i)=>{b.disabled=i>0; b.onclick=()=>show(i);});
+$('tips').innerHTML=TIPS.map(t=>`<button type="button">${esc(t)}</button>`).join(''); [...$('tips').children].forEach((b,i)=>b.onclick=()=>ask(TIPS[i])); $('f').onsubmit=e=>{e.preventDefault(); const t=$('q').value; if(busy||!t.trim())return; $('q').value=''; ask(t);}; $('stop').onclick=stop; $('full').onclick=()=>$('stage').requestFullscreen?.().catch(()=>{});
+show(0); (async()=>{try{cfg=await(await fetch('config.json')).json(); const r=await fetch('weights.json'); if(!r.ok)throw Error('weights '+r.status); const w=await r.json(), s=atob(w.join('')), b=new Uint8Array(s.length); for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i); model=new Forge(cfg,b.buffer); $('stat').textContent=`${(cfg.params/1e6).toFixed(2)} million weights, computed and never trained. Runs on your device.`; $('q').disabled=$('go').disabled=false;}catch(e){$('stat').textContent='The weights did not load: '+e.message+'. Reload the page to try again.';}
+  for(let i=1;i<4;i++)try{recs[i-1]=await(await fetch(`chat${i}.json`)).json(); $('tabs').children[i].disabled=false;}catch(e){}})();
+window.__ask=ask;
+}</script></body></html>

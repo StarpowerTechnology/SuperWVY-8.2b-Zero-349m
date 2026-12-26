@@ -1,0 +1,14 @@
+{
+  "name": "superwvy-1m",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node compile.mjs",
+    "chat": "node cli.mjs",
+    "chats": "node mkchats.mjs",
+    "serve": "npx --yes http-server site -p 8080"
+  },
+  "dependencies": { "gpt-tokenizer": "^4.1.2" },
+  "devDependencies": { "puppeteer-core": "^26.3.0", "three": "0.180.0" }
+}
